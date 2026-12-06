@@ -279,7 +279,7 @@ export default function AttestPage() {
             onChange={(e) => setVerifyInput(e.target.value)}
             rows={8}
             aria-label="Attestation JSON document"
-            className="w-full rounded-[18px] bg-fill p-3 font-mono text-[11px] text-text outline-none focus:ring-2 focus:ring-forest/40"
+            className="thin-scrollbar w-full rounded-[18px] bg-fill p-3 font-mono text-[11px] text-text outline-none focus:ring-2 focus:ring-forest/40"
           />
 
           <button
