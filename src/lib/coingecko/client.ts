@@ -1,5 +1,6 @@
 import { classifyPoolType } from "@/core/models";
 import { RWA_MINTS, SOL_MINT, USDC_MINT, USDT_MINT } from "@/core/config";
+import { isValidSolanaAddress } from "@/core/solana-parser";
 import type {
   HolderDistribution,
   OhlcvCandle,
@@ -100,6 +101,7 @@ async function fetchJsonChecked(
         const res = await fetch(url, {
           headers,
           cache: "no-store",
+          signal: AbortSignal.timeout(12_000),
         });
         if (res.status === 429 || res.status >= 500) {
           await sleep(1200 * 2 ** attempt);
@@ -146,18 +148,23 @@ export interface BatchPriceEntry {
 
 export async function fetchBatchSolanaPrices(
   mints: string[],
-  telemetry: { apiCalls: number }
+  telemetry: { apiCalls: number },
+  opts?: { ttlMs?: number; skipCache?: boolean }
 ): Promise<Record<string, BatchPriceEntry>> {
   const out: Record<string, BatchPriceEntry> = {};
   const uncached: string[] = [];
+  const validMints = mints.filter((m) => isValidSolanaAddress(m));
+  const ttlMs = opts?.ttlMs ?? TTL_MS.PRICE;
 
-  for (const mint of mints) {
-    const cached = sharedCache.get<BatchPriceEntry>(`cg:price2:${mint}`);
-    if (cached) {
-      out[mint] = cached;
-    } else {
-      uncached.push(mint);
+  for (const mint of validMints) {
+    if (!opts?.skipCache) {
+      const cached = sharedCache.get<BatchPriceEntry>(`cg:price2:${mint}`);
+      if (cached) {
+        out[mint] = cached;
+        continue;
+      }
     }
+    uncached.push(mint);
   }
 
   for (let i = 0; i < uncached.length; i += 30) {
@@ -182,7 +189,7 @@ export async function fetchBatchSolanaPrices(
             priceChange24hPct: Number.isFinite(chg) ? chg : null,
             capturedAt,
           };
-          sharedCache.set(`cg:price2:${mint}`, item, TTL_MS.PRICE);
+          sharedCache.set(`cg:price2:${mint}`, item, ttlMs);
           out[mint] = item;
         }
       }
@@ -213,8 +220,9 @@ export async function fetchBatchMultiTokenMeta(
 ): Promise<Record<string, MultiTokenMetaItem>> {
   const out: Record<string, MultiTokenMetaItem> = {};
   const uncached: string[] = [];
+  const validMints = mints.filter((m) => isValidSolanaAddress(m));
 
-  for (const mint of mints) {
+  for (const mint of validMints) {
     const cached = sharedCache.get<MultiTokenMetaItem>(`cg:multi:${mint}`);
     if (cached) {
       out[mint] = cached;
