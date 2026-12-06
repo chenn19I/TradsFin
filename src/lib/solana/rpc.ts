@@ -9,6 +9,7 @@ import {
 } from "@/core/solana-parser";
 import type { HoldingInput } from "@/core/types";
 import { sharedCache, TTL_MS } from "../coingecko/cache";
+import { sanitizeServerError } from "../http/security";
 
 const TOKEN_PROGRAM_PUBKEY = new PublicKey(TOKEN_PROGRAM_ID_STR);
 const TOKEN_2022_PROGRAM_PUBKEY = new PublicKey(TOKEN_2022_PROGRAM_ID_STR);
@@ -94,9 +95,7 @@ export async function fetchSolanaWalletHoldings(
     } catch (err) {
       if (attempt === 1) {
         throw new Error(
-          err instanceof Error
-            ? `Solana RPC error: ${err.message}`
-            : "Solana RPC request failed."
+          sanitizeServerError(err, "Solana RPC request failed.")
         );
       }
       await new Promise((r) => setTimeout(r, 700));
