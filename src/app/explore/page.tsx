@@ -288,7 +288,7 @@ export default function ExplorePage() {
                         </div>
                       </div>
                       <a
-                        href={`https://www.geckoterminal.com/solana/pools/${pool.address}`}
+                        href={`https://www.geckoterminal.com/solana/pools/${encodeURIComponent(pool.address)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${pool.name}`}
