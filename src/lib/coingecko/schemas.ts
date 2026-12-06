@@ -212,3 +212,7 @@ export const AnalyzeRequestSchema = z.object({
     .optional(),
   includeJupiterCheck: z.boolean().optional(),
 });
+
+export const PricesRequestSchema = z.object({
+  mints: z.array(z.string().min(32).max(48)).min(1).max(50),
+});
