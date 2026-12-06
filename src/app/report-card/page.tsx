@@ -49,7 +49,7 @@ export default function ReportCardPage() {
       {/* Canvas Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="title-chunky text-[36px] sm:text-[42px]">Audit</h1>
-        <span className="rounded-full bg-forest-tint px-4 py-1.5 font-mono text-[12px] font-semibold text-forest-ink">
+        <span className="jelly-surface rounded-full bg-forest-tint px-4 py-1.5 font-mono text-[12px] font-semibold text-forest-ink">
           {auditedTokens.length} calibrated ·{" "}
           {candidates.length - auditedTokens.length} low sample
         </span>
@@ -75,10 +75,10 @@ export default function ReportCardPage() {
                 value={activeAudit.mint}
                 onChange={(e) => setSelectedMint(e.target.value)}
                 aria-label="Choose audited token"
-                className="h-9 rounded-full bg-fill px-3.5 text-[12px] font-semibold outline-none"
+                className="jelly-surface h-9 rounded-full bg-fill px-3.5 text-[12px] font-semibold outline-none"
               >
                 {auditedTokens.map((p) => (
-                  <option key={p.mint} value={p.mint}>
+                  <option key={p.mint} value={p.mint} className="bg-surface text-text">
                     {p.symbol} (n={p.reportCard.n})
                   </option>
                 ))}
