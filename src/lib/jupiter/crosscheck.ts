@@ -1,4 +1,5 @@
 import { SOL_MINT, USDC_MINT } from "@/core/config";
+import { isValidSolanaAddress } from "@/core/solana-parser";
 
 export interface JupiterCrossCheckQuote {
   mint: string;
@@ -8,6 +9,21 @@ export interface JupiterCrossCheckQuote {
   routeLabels: string[];
   sourceLabel: string;
   fetchedAt: string;
+}
+
+const U64_MAX = 18_446_744_073_709_551_615n;
+
+/**
+ * Converts a finite decimal amount to raw integer units using pure string math
+ * so huge token quantities cannot overflow JS Number precision or throw RangeError in BigInt().
+ */
+function decimalToRawBigInt(amount: number, decimals: number): bigint {
+  const cappedDecimals = Math.max(0, Math.min(9, Math.trunc(decimals)));
+  const fixed = amount.toFixed(cappedDecimals);
+  const digitsOnly = fixed.replace(".", "").replace(/^0+/, "") || "0";
+  const scaled = BigInt(digitsOnly);
+  if (scaled <= 0n) return 1n;
+  return scaled > U64_MAX ? U64_MAX : scaled;
 }
 
 /**
@@ -21,23 +37,32 @@ export async function fetchJupiterCrossCheck(params: {
   spotPriceUsd: number;
 }): Promise<JupiterCrossCheckQuote | null> {
   const { mint, decimals, amount, spotPriceUsd } = params;
-  if (mint === USDC_MINT || amount <= 0 || spotPriceUsd <= 0) {
+  if (
+    !isValidSolanaAddress(mint) ||
+    mint === USDC_MINT ||
+    !Number.isFinite(amount) ||
+    amount <= 0 ||
+    !Number.isFinite(spotPriceUsd) ||
+    spotPriceUsd <= 0
+  ) {
     return null;
   }
 
-  // Query USDC output for selling full position (or SOL for SOL->USDC)
-  const rawUnits = BigInt(
-    Math.max(1, Math.round(amount * 10 ** Math.min(9, decimals)))
-  );
+  const rawUnits = decimalToRawBigInt(amount, decimals);
   const inputMint = mint === SOL_MINT ? SOL_MINT : mint;
-  const outputMint = USDC_MINT;
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    const url = `https://lite-api.jup.ag/swap/v1/quote?inputMint=${inputMint}&outputMint=${outputMint}&amount=${rawUnits.toString()}&slippageBps=100`;
-    const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
-    clearTimeout(timer);
+    const query = new URLSearchParams({
+      inputMint,
+      outputMint: USDC_MINT,
+      amount: rawUnits.toString(),
+      slippageBps: "100",
+    });
+    const url = `https://lite-api.jup.ag/swap/v1/quote?${query.toString()}`;
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(3500),
+      cache: "no-store",
+    });
     if (!res.ok) return null;
 
     const json = (await res.json()) as {
@@ -64,7 +89,8 @@ export async function fetchJupiterCrossCheck(params: {
       quotedOutUsd: outUsdc,
       quotedPriceImpactPct: impactPct,
       routeLabels: routes.slice(0, 4),
-      sourceLabel: "External reference: Jupiter Quote API (not used in TradsFin core model)",
+      sourceLabel:
+        "External reference: Jupiter Quote API (not used in TradsFin core model)",
       fetchedAt: new Date().toISOString(),
     };
   } catch {
