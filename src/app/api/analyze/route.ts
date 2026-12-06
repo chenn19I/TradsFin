@@ -14,6 +14,7 @@ import {
   type JupiterCrossCheckQuote,
 } from "@/lib/jupiter/crosscheck";
 import { AnalyzeRequestSchema } from "@/lib/coingecko/schemas";
+import { getClientIp, sanitizeServerError } from "@/lib/http/security";
 import { loadDemoSnapshotBundle } from "@/lib/snapshots/demo-loader";
 import { fetchSolanaWalletHoldings } from "@/lib/solana/rpc";
 
@@ -21,9 +22,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
-  const clientIp =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
-  const rate = checkIpRateLimit(clientIp);
+  const rate = checkIpRateLimit(getClientIp(req));
   if (!rate.allowed) {
     return NextResponse.json(
       {
@@ -325,10 +324,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     return NextResponse.json(
       {
-        error:
-          err instanceof Error
-            ? err.message
-            : "Unexpected failure evaluating portfolio.",
+        error: sanitizeServerError(err, "Unexpected failure evaluating portfolio."),
       },
       { status: 500 }
     );
