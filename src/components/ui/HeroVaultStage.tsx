@@ -43,6 +43,13 @@ export function HeroVaultStage({
         style={{ transform: "translateZ(-10px)" }}
       />
 
+      {/* Outer faint dashed orbital ring for parallax depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute size-[248px] rounded-full border border-dashed border-forest-glow/20"
+        style={{ transform: "translateZ(4px)" }}
+      />
+
       {/* Delicate floating glass orbit ring */}
       <div
         aria-hidden="true"
@@ -93,13 +100,16 @@ export function HeroVaultStage({
             aria-label={`Inspect ${token.symbol}`}
             onClick={() => onSelectMint(token.mint)}
             style={{ transform: slot.z }}
-            className={`jelly-orb absolute ${slot.pos} grid size-12 cursor-pointer place-items-center rounded-full p-1`}
+            className={`group jelly-orb absolute ${slot.pos} grid size-12 cursor-pointer place-items-center rounded-full p-1`}
           >
             <TokenAvatar
               src={token.logoUrl}
               symbol={token.symbol}
               size={34}
             />
+            <span className="pointer-events-none absolute -bottom-5 rounded-full bg-raised/95 px-2 py-0.5 font-mono text-[9px] font-semibold text-text opacity-0 shadow-sm ring-1 ring-line transition group-hover:opacity-100">
+              {token.symbol}
+            </span>
           </button>
         );
       })}
