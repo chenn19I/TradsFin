@@ -67,7 +67,7 @@ export function PositionDrilldownModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[28px] bg-surface p-5 shadow-2xl sm:p-7"
+        className="thin-scrollbar max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-line-soft bg-surface p-5 shadow-2xl sm:p-7"
       >
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
@@ -96,7 +96,7 @@ export function PositionDrilldownModal() {
             type="button"
             onClick={() => setSelectedPositionMint(null)}
             aria-label="Close position details"
-            className="grid size-10 cursor-pointer place-items-center rounded-full bg-fill text-muted transition hover:text-text"
+            className="jelly-orb grid size-10 cursor-pointer place-items-center rounded-full text-muted hover:text-text"
           >
             <X className="size-5" />
           </button>
@@ -125,7 +125,7 @@ export function PositionDrilldownModal() {
           <>
             {/* Headline Metrics Grid */}
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-[20px] bg-fill p-3.5">
+              <div className="jelly-surface rounded-[20px] bg-fill p-3.5">
                 <div className="flex items-center gap-1 text-[12px] text-muted">
                   Mark Value
                   <ProvenancePopover entry={pos.provenance.markValue} />
@@ -135,7 +135,7 @@ export function PositionDrilldownModal() {
                 </p>
               </div>
 
-              <div className="rounded-[20px] bg-forest-tint p-3.5">
+              <div className="jelly-surface rounded-[20px] bg-forest-tint p-3.5">
                 <div className="flex items-center gap-1 text-[12px] text-forest-ink">
                   Exit Value (Range)
                   <ProvenancePopover entry={pos.provenance.exitValue} />
@@ -148,7 +148,7 @@ export function PositionDrilldownModal() {
                 </p>
               </div>
 
-              <div className="rounded-[20px] bg-fill p-3.5">
+              <div className="jelly-surface rounded-[20px] bg-fill p-3.5">
                 <div className="flex items-center gap-1 text-[12px] text-muted">
                   Days to Exit (90%)
                   <ProvenancePopover entry={pos.provenance.daysToExit} />
@@ -161,7 +161,7 @@ export function PositionDrilldownModal() {
                 </p>
               </div>
 
-              <div className="rounded-[20px] bg-fill p-3.5">
+              <div className="jelly-surface rounded-[20px] bg-fill p-3.5">
                 <div className="flex items-center gap-1 text-[12px] text-muted">
                   Max Safe Size
                   <ProvenancePopover entry={pos.provenance.maxSafeSize} />
@@ -208,7 +208,7 @@ export function PositionDrilldownModal() {
             {/* Charts Grid: Impact Curve + 30d OHLCV */}
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {pos.impactCurve.length > 0 && (
-                <div className="rounded-[22px] bg-fill p-4">
+                <div className="jelly-surface rounded-[22px] bg-fill p-4">
                   <h3 className="text-[14px] font-bold">
                     Price Impact vs Trade Size (Model A vs B)
                   </h3>
@@ -276,7 +276,7 @@ export function PositionDrilldownModal() {
               )}
 
               {ohlcvFormatted.length > 0 && (
-                <div className="rounded-[22px] bg-fill p-4">
+                <div className="jelly-surface rounded-[22px] bg-fill p-4">
                   <h3 className="text-[14px] font-bold">
                     {pos.ohlcvDays}-Day Spot Price & Volatility (σ ={" "}
                     {(pos.dailyVolatility * 100).toFixed(2)}%)
@@ -287,6 +287,12 @@ export function PositionDrilldownModal() {
                   <div className="h-52 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={ohlcvFormatted}>
+                        <defs>
+                          <linearGradient id="modalPriceGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="var(--chart-exit-top)" stopOpacity={0.34} />
+                            <stop offset="100%" stopColor="var(--chart-exit-bottom)" stopOpacity={0.02} />
+                          </linearGradient>
+                        </defs>
                         <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
                         <XAxis
                           dataKey="date"
@@ -311,8 +317,8 @@ export function PositionDrilldownModal() {
                           type="monotone"
                           dataKey="close"
                           name="Daily Close"
-                          stroke="var(--forest-glow)"
-                          fill="var(--forest-tint)"
+                          stroke="var(--chart-exit)"
+                          fill="url(#modalPriceGrad)"
                           strokeWidth={2}
                         />
                       </AreaChart>
@@ -460,7 +466,7 @@ export function PositionDrilldownModal() {
                             </p>
                           </div>
                           <a
-                            href={`https://www.geckoterminal.com/solana/pools/${pool.address}`}
+                            href={`https://www.geckoterminal.com/solana/pools/${encodeURIComponent(pool.address)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open ${pool.name} on GeckoTerminal`}
