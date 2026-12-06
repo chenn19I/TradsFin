@@ -250,7 +250,7 @@ export default function PositionsPage() {
       {/* Valued Positions Table */}
       {valuedRows.length > 0 && (
         <section className="card overflow-hidden p-5">
-          <div className="overflow-x-auto">
+          <div className="thin-scrollbar overflow-x-auto">
             <table className="w-full min-w-[840px] border-collapse text-left text-[13px]">
               <thead>
                 <tr className="border-b border-line text-[11px] font-semibold uppercase tracking-wider text-muted">
