@@ -1,0 +1,1659 @@
+{
+  "schemaVersion": "1.0.0",
+  "capturedAt": "2026-12-06T14:06:43.252Z",
+  "sourceEndpoint": "/onchain/pools/megafilter",
+  "presets": [
+    {
+      "id": "mirage-traps",
+      "label": "Liquidity Mirage Traps",
+      "description": "Solana pools with >$100K 24h volume yet <=$50K reserve TVL — classic wash-trade or high-slippage trap pools.",
+      "queryParams": "networks=solana&h24_volume_usd_min=100000&reserve_in_usd_max=50000&sort=h24_volume_usd_desc&page=1",
+      "pools": [
+        {
+          "address": "DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu",
+          "name": "FEPE / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0003277612281,
+          "reserveUsd": 0.00000162500529660399,
+          "volume24hUsd": 34522362.0840323,
+          "txCount24h": 85713,
+          "priceChange24hPct": 380.45,
+          "poolCreatedAt": "2026-12-05T20:23:39Z",
+          "ageHours": 17.7,
+          "volToTvlRatio": 21244461268020.91,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "3GTU9oQmYz62xwtDWiHG8CpC892JEXsZho1uAjbu4hCY",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "2TAmaENmctAromyqkHygynoQGCp4oF8Mo3newSprcPN2",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000121753735,
+          "reserveUsd": 8.299832289e-7,
+          "volume24hUsd": 21666880.5836394,
+          "txCount24h": 50211,
+          "priceChange24hPct": 126.84,
+          "poolCreatedAt": "2026-12-06T06:44:12Z",
+          "ageHours": 7.4,
+          "volToTvlRatio": 26105202887478.97,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "BuDi3AGDnz2rQCocDL7yHgdkNVafZg7dpv53zSYuDPRf",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "3nQXLMi89qMiJSwFWfQiBpLAAEnuQHvdzQceLNyEc5an",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 1.33228834e-7,
+          "reserveUsd": 0.001177786061,
+          "volume24hUsd": 21664882.0872713,
+          "txCount24h": 50776,
+          "priceChange24hPct": -99.72,
+          "poolCreatedAt": "2026-12-06T02:36:13Z",
+          "ageHours": 11.5,
+          "volToTvlRatio": 18394581838.47,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "4WcSfmmoX8198wuEnHzY7vvDECiLWvBjcYSW5WR7B1TH",
+          "name": "OTF / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "2WvyHFDp5nfFoHXBym2Dxb7f6QGjoRzVqMEc75XoCW3o",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001150835707,
+          "reserveUsd": 0.0000819240023444754,
+          "volume24hUsd": 18757030.9039429,
+          "txCount24h": 43432,
+          "priceChange24hPct": 102.7,
+          "poolCreatedAt": "2026-12-05T16:34:56Z",
+          "ageHours": 21.5,
+          "volToTvlRatio": 228956476333.68,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "52z5TwdnoNEtVDfR8Rs3UH5Dvo7aN5VQ9JXofKhaZiAU",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.06085689291,
+          "reserveUsd": 0.2434,
+          "volume24hUsd": 18644902.8229511,
+          "txCount24h": 31224,
+          "priceChange24hPct": 143893.71,
+          "poolCreatedAt": "2026-12-05T17:10:32Z",
+          "ageHours": 20.9,
+          "volToTvlRatio": 76601901.49,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "5Cj2DQnXcfAakk9qJyBcAtA6ZUeP2LpmrYKYFTAeX7ng",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Fk81PgoppYgesV2UvrvY286xB7TBG4RY5WdZs9FqfVED",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001276985839,
+          "reserveUsd": 8.16375077852166e-7,
+          "volume24hUsd": 18318349.0883722,
+          "txCount24h": 39592,
+          "priceChange24hPct": 105.58,
+          "poolCreatedAt": "2026-12-06T06:57:33Z",
+          "ageHours": 7.2,
+          "volToTvlRatio": 22438643198867.22,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "BYybjxtreQLagUBXeMkdrDan77A8R2d3cPZjKW7sEyAz",
+          "name": "MOGMAS / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "7uUsbzHvSDDURGr12UexX6KHxYYnUMVJHkUNFQZJiawx",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00009978613379,
+          "reserveUsd": 0.0061,
+          "volume24hUsd": 18177216.2655422,
+          "txCount24h": 34137,
+          "priceChange24hPct": 194.25,
+          "poolCreatedAt": "2026-12-06T02:05:06Z",
+          "ageHours": 12,
+          "volToTvlRatio": 2979871518.94,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "7T4KqCwiMYYNLdB62NnJd1sH4xcNQV7tCh4sjyiiR3Bu",
+          "name": "USAR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "AVEHd33aMM9A7Mq8mvJboWvbWznfKjfQ6MUoLy3JRVV9",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.06299935863,
+          "reserveUsd": 0.0183,
+          "volume24hUsd": 17858137.7364674,
+          "txCount24h": 42148,
+          "priceChange24hPct": 109385.82,
+          "poolCreatedAt": "2026-12-05T13:32:06Z",
+          "ageHours": 24.6,
+          "volToTvlRatio": 975854521.12,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "5v1XenXJgHMbQt63rfEXccXnnNCpYyJyLB8sWNn4FY2V",
+          "name": "QTC / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "5jEgv8XqfcgsY7a4iCbiExXbEptsB4MS9bMGVo7ECvJj",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001053384083,
+          "reserveUsd": 7.824734348e-7,
+          "volume24hUsd": 17736027.2882585,
+          "txCount24h": 33833,
+          "priceChange24hPct": 211.42,
+          "poolCreatedAt": "2026-12-06T05:58:20Z",
+          "ageHours": 8.1,
+          "volToTvlRatio": 22666619081824.58,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "J5vzaszACdqum1aMzV8A4iJcK255NYGWRH5kMzDd8FNQ",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "BzXGsE3nSjKTzS4iaMmNgqzWx7fPczt2TyhjgHWAeJuv",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001192071617,
+          "reserveUsd": 7.78852076e-7,
+          "volume24hUsd": 17515413.8473486,
+          "txCount24h": 42804,
+          "priceChange24hPct": 233.88,
+          "poolCreatedAt": "2026-12-05T19:29:10Z",
+          "ageHours": 18.6,
+          "volToTvlRatio": 22488755422343.64,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf",
+          "name": "QI / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000003787574753,
+          "reserveUsd": 1.81317418e-7,
+          "volume24hUsd": 17499279.4184448,
+          "txCount24h": 44492,
+          "priceChange24hPct": 750.17,
+          "poolCreatedAt": "2026-12-05T13:34:29Z",
+          "ageHours": 24.5,
+          "volToTvlRatio": 96511849834773.19,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "HhVhL77CZy3PUuRAti8iCcYuVKBcfjwrqGMmgtjov6jT",
+          "name": "Blep / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "1zN8MwDMy5vCxYrMRPThJ7u1KhY7v7J5CJbYaB5LrZc",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000117459459,
+          "reserveUsd": 7.083228638e-7,
+          "volume24hUsd": 16854329.855885,
+          "txCount24h": 40196,
+          "priceChange24hPct": 121.77,
+          "poolCreatedAt": "2026-12-06T02:05:15Z",
+          "ageHours": 12,
+          "volToTvlRatio": 23794699729816.91,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "C5megDYaBY88zRYWYyRdAQYXCRcLrdn5W8wiU8bS4FSm",
+          "name": "FYRO / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "ELddyat9BXsBMaAKTnge7JNuTjyCttLbGJ9HEpZegVVw",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001515081196,
+          "reserveUsd": 8.09329495142388e-7,
+          "volume24hUsd": 16830966.7257674,
+          "txCount24h": 44520,
+          "priceChange24hPct": 123.7,
+          "poolCreatedAt": "2026-12-06T06:39:08Z",
+          "ageHours": 7.5,
+          "volToTvlRatio": 20796186011738.36,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "2V5Dxam8CjwMWFJVpZhMTgF1YzwU4uaibys2y46RgiY8",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "25ip5cVETxntSemTTjkUhmGhkwrTxQeggKZCeB68bx7v",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001184442005,
+          "reserveUsd": 8.26484706141708e-7,
+          "volume24hUsd": 16772867.3306208,
+          "txCount24h": 44403,
+          "priceChange24hPct": 117.93,
+          "poolCreatedAt": "2026-12-05T12:57:20Z",
+          "ageHours": 25.2,
+          "volToTvlRatio": 20294225901555.82,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "A6N82pv5xaNxt9JKDTPZo9UVtZhwax1KH7maVMEzzEcU",
+          "name": "NVIDIA AI / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "8HaZG2jJrDjzJFwsWyptVu4H2K69vghfBmSCRNsh98qj",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00009381275534,
+          "reserveUsd": 6.828173651e-7,
+          "volume24hUsd": 16256550.4547334,
+          "txCount24h": 32030,
+          "priceChange24hPct": 136.42,
+          "poolCreatedAt": "2026-12-05T14:59:02Z",
+          "ageHours": 23.1,
+          "volToTvlRatio": 23808050711118.91,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "BVfKsXcGAb1QZCqfrhNSdZAQLoSeNndFfuisGRXBm4Cg",
+          "name": "P=BQP / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "CQF3Ur9d2Qn8dF9uGR7V4XeR1Hx5xSi1XJ1fqJYn7iNk",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001078032042,
+          "reserveUsd": 0.000286520832074709,
+          "volume24hUsd": 15644893.3961514,
+          "txCount24h": 33854,
+          "priceChange24hPct": 136.85,
+          "poolCreatedAt": "2026-12-06T05:30:23Z",
+          "ageHours": 8.6,
+          "volToTvlRatio": 54602987443.76,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "Gm5PocCDZnEDNsEPuUTRsXScL4b1SJAPAaQg5GPyH31a",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "DE91etJq7RTmBtR2bdJbhSzavFmnyJcSCHoPfkjqKTSa",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 1.5015629408,
+          "reserveUsd": 0.0304,
+          "volume24hUsd": 14414226.6853937,
+          "txCount24h": 33082,
+          "priceChange24hPct": 2946420.41,
+          "poolCreatedAt": "2026-12-05T19:49:58Z",
+          "ageHours": 18.3,
+          "volToTvlRatio": 474152193.6,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "AEUTjLUbjP33nR66DjWqHGb7BsZ6AU66b7m1GHFbNRsP",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Ggt7HLtKZ8yEULHjaQ1nHCNvWjBMZBxDHk8a2x8hQbiq",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00009146573311,
+          "reserveUsd": 6.872540176e-7,
+          "volume24hUsd": 13765029.828953,
+          "txCount24h": 29625,
+          "priceChange24hPct": 73.01,
+          "poolCreatedAt": "2026-12-06T10:55:47Z",
+          "ageHours": 3.2,
+          "volToTvlRatio": 20029027806956.54,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "FA1ynMf46UxsPxnbnHH8VFJFswQY4fc3imfwSq5gM6Ey",
+          "name": "MOTES / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "8EWCRBDKH15c7D2rWWvK9sSztHQ7PXYWEixkuzH6K8ei",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001475650013,
+          "reserveUsd": 7.836330695e-7,
+          "volume24hUsd": 13734200.4430636,
+          "txCount24h": 34447,
+          "priceChange24hPct": 143.91,
+          "poolCreatedAt": "2026-12-06T06:08:24Z",
+          "ageHours": 8,
+          "volToTvlRatio": 17526315539269.88,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "9xsD7uEYokCKTthxnPKUwrp2KTWQWHSfcpT2rLfYvf5E",
+          "name": "QTC / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "75sdtVCywMadPjJKAbrJoD16vg5MtN6sVWoWR1EVmGRb",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00001178891113,
+          "reserveUsd": 0.0007366141822,
+          "volume24hUsd": 13393558.8855229,
+          "txCount24h": 36663,
+          "priceChange24hPct": 151.64,
+          "poolCreatedAt": "2026-12-06T02:14:27Z",
+          "ageHours": 11.9,
+          "volToTvlRatio": 18182597089.73,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fresh-launches",
+      "label": "Fresh Launches (<48h)",
+      "description": "Newly created Solana DEX pools under 48 hours old (fail TradsFin's 7-day OHLCV data-honesty gate).",
+      "queryParams": "networks=solana&pool_created_hour_max=48&sort=h24_volume_usd_desc&page=1",
+      "pools": [
+        {
+          "address": "DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu",
+          "name": "FEPE / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0003277612281,
+          "reserveUsd": 0.00000162500529660399,
+          "volume24hUsd": 34522362.0840323,
+          "txCount24h": 85713,
+          "priceChange24hPct": 380.45,
+          "poolCreatedAt": "2026-12-05T20:23:39Z",
+          "ageHours": 17.7,
+          "volToTvlRatio": 21244461268020.91,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "3GTU9oQmYz62xwtDWiHG8CpC892JEXsZho1uAjbu4hCY",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "2TAmaENmctAromyqkHygynoQGCp4oF8Mo3newSprcPN2",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000121753735,
+          "reserveUsd": 8.299832289e-7,
+          "volume24hUsd": 21666880.5836394,
+          "txCount24h": 50211,
+          "priceChange24hPct": 126.84,
+          "poolCreatedAt": "2026-12-06T06:44:12Z",
+          "ageHours": 7.4,
+          "volToTvlRatio": 26105202887478.97,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "BuDi3AGDnz2rQCocDL7yHgdkNVafZg7dpv53zSYuDPRf",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "3nQXLMi89qMiJSwFWfQiBpLAAEnuQHvdzQceLNyEc5an",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 1.33228834e-7,
+          "reserveUsd": 0.001177786061,
+          "volume24hUsd": 21664882.0872713,
+          "txCount24h": 50776,
+          "priceChange24hPct": -99.72,
+          "poolCreatedAt": "2026-12-06T02:36:13Z",
+          "ageHours": 11.5,
+          "volToTvlRatio": 18394581838.47,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "4WcSfmmoX8198wuEnHzY7vvDECiLWvBjcYSW5WR7B1TH",
+          "name": "OTF / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "2WvyHFDp5nfFoHXBym2Dxb7f6QGjoRzVqMEc75XoCW3o",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001150835707,
+          "reserveUsd": 0.0000819240023444754,
+          "volume24hUsd": 18757030.9039429,
+          "txCount24h": 43432,
+          "priceChange24hPct": 102.7,
+          "poolCreatedAt": "2026-12-05T16:34:56Z",
+          "ageHours": 21.5,
+          "volToTvlRatio": 228956476333.68,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "52z5TwdnoNEtVDfR8Rs3UH5Dvo7aN5VQ9JXofKhaZiAU",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.06085689291,
+          "reserveUsd": 0.2434,
+          "volume24hUsd": 18644902.8229511,
+          "txCount24h": 31224,
+          "priceChange24hPct": 143893.71,
+          "poolCreatedAt": "2026-12-05T17:10:32Z",
+          "ageHours": 20.9,
+          "volToTvlRatio": 76601901.49,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "EjgxTsMwQvddyhQ1LfLdb7JaQ1LWDcQV86mYKMgwuxeY",
+          "name": "QTC / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "6DAMZWdk54gYpQj5zcfGJx7WFB7WdS4jPeCr4qmVFJjy",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.001626720167,
+          "reserveUsd": 151156.7686,
+          "volume24hUsd": 18559477.5446731,
+          "txCount24h": 33424,
+          "priceChange24hPct": 3767.37,
+          "poolCreatedAt": "2026-12-06T03:59:45Z",
+          "ageHours": 10.1,
+          "volToTvlRatio": 122.78,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "5Cj2DQnXcfAakk9qJyBcAtA6ZUeP2LpmrYKYFTAeX7ng",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Fk81PgoppYgesV2UvrvY286xB7TBG4RY5WdZs9FqfVED",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001276985839,
+          "reserveUsd": 8.16375077852166e-7,
+          "volume24hUsd": 18318349.0883722,
+          "txCount24h": 39592,
+          "priceChange24hPct": 105.58,
+          "poolCreatedAt": "2026-12-06T06:57:33Z",
+          "ageHours": 7.2,
+          "volToTvlRatio": 22438643198867.22,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "BYybjxtreQLagUBXeMkdrDan77A8R2d3cPZjKW7sEyAz",
+          "name": "MOGMAS / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "7uUsbzHvSDDURGr12UexX6KHxYYnUMVJHkUNFQZJiawx",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00009978613379,
+          "reserveUsd": 0.0061,
+          "volume24hUsd": 18177216.2655422,
+          "txCount24h": 34137,
+          "priceChange24hPct": 194.25,
+          "poolCreatedAt": "2026-12-06T02:05:06Z",
+          "ageHours": 12,
+          "volToTvlRatio": 2979871518.94,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "7T4KqCwiMYYNLdB62NnJd1sH4xcNQV7tCh4sjyiiR3Bu",
+          "name": "USAR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "AVEHd33aMM9A7Mq8mvJboWvbWznfKjfQ6MUoLy3JRVV9",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.06299935863,
+          "reserveUsd": 0.0183,
+          "volume24hUsd": 17858137.7364674,
+          "txCount24h": 42148,
+          "priceChange24hPct": 109385.82,
+          "poolCreatedAt": "2026-12-05T13:32:06Z",
+          "ageHours": 24.6,
+          "volToTvlRatio": 975854521.12,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "5v1XenXJgHMbQt63rfEXccXnnNCpYyJyLB8sWNn4FY2V",
+          "name": "QTC / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "5jEgv8XqfcgsY7a4iCbiExXbEptsB4MS9bMGVo7ECvJj",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001053384083,
+          "reserveUsd": 7.824734348e-7,
+          "volume24hUsd": 17736027.2882585,
+          "txCount24h": 33833,
+          "priceChange24hPct": 211.42,
+          "poolCreatedAt": "2026-12-06T05:58:20Z",
+          "ageHours": 8.1,
+          "volToTvlRatio": 22666619081824.58,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "J5vzaszACdqum1aMzV8A4iJcK255NYGWRH5kMzDd8FNQ",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "BzXGsE3nSjKTzS4iaMmNgqzWx7fPczt2TyhjgHWAeJuv",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001192071617,
+          "reserveUsd": 7.78852076e-7,
+          "volume24hUsd": 17515413.8473486,
+          "txCount24h": 42804,
+          "priceChange24hPct": 233.88,
+          "poolCreatedAt": "2026-12-05T19:29:10Z",
+          "ageHours": 18.6,
+          "volToTvlRatio": 22488755422343.64,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf",
+          "name": "QI / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000003787574753,
+          "reserveUsd": 1.81317418e-7,
+          "volume24hUsd": 17499279.4184448,
+          "txCount24h": 44492,
+          "priceChange24hPct": 750.17,
+          "poolCreatedAt": "2026-12-05T13:34:29Z",
+          "ageHours": 24.5,
+          "volToTvlRatio": 96511849834773.19,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "GNTH8tzSeSxmRDpMANnZbNA9vESnVy8SPA22nrk8besu",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "ET17i6maTniHHBXmk8bjMn37GyRMH8poMvspHYActRyh",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00009875747549,
+          "reserveUsd": 176522.4448,
+          "volume24hUsd": 16933345.2299315,
+          "txCount24h": 27458,
+          "priceChange24hPct": 83.09,
+          "poolCreatedAt": "2026-12-05T21:52:06Z",
+          "ageHours": 16.2,
+          "volToTvlRatio": 95.93,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "HhVhL77CZy3PUuRAti8iCcYuVKBcfjwrqGMmgtjov6jT",
+          "name": "Blep / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "1zN8MwDMy5vCxYrMRPThJ7u1KhY7v7J5CJbYaB5LrZc",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000117459459,
+          "reserveUsd": 7.083228638e-7,
+          "volume24hUsd": 16854329.855885,
+          "txCount24h": 40196,
+          "priceChange24hPct": 121.77,
+          "poolCreatedAt": "2026-12-06T02:05:15Z",
+          "ageHours": 12,
+          "volToTvlRatio": 23794699729816.91,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "C5megDYaBY88zRYWYyRdAQYXCRcLrdn5W8wiU8bS4FSm",
+          "name": "FYRO / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "ELddyat9BXsBMaAKTnge7JNuTjyCttLbGJ9HEpZegVVw",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001515081196,
+          "reserveUsd": 8.09329495142388e-7,
+          "volume24hUsd": 16830966.7257674,
+          "txCount24h": 44520,
+          "priceChange24hPct": 123.7,
+          "poolCreatedAt": "2026-12-06T06:39:08Z",
+          "ageHours": 7.5,
+          "volToTvlRatio": 20796186011738.36,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "2V5Dxam8CjwMWFJVpZhMTgF1YzwU4uaibys2y46RgiY8",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "25ip5cVETxntSemTTjkUhmGhkwrTxQeggKZCeB68bx7v",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001184442005,
+          "reserveUsd": 8.26484706141708e-7,
+          "volume24hUsd": 16772867.3306208,
+          "txCount24h": 44403,
+          "priceChange24hPct": 117.93,
+          "poolCreatedAt": "2026-12-05T12:57:20Z",
+          "ageHours": 25.2,
+          "volToTvlRatio": 20294225901555.82,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "A6N82pv5xaNxt9JKDTPZo9UVtZhwax1KH7maVMEzzEcU",
+          "name": "NVIDIA AI / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "8HaZG2jJrDjzJFwsWyptVu4H2K69vghfBmSCRNsh98qj",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00009381275534,
+          "reserveUsd": 6.828173651e-7,
+          "volume24hUsd": 16256550.4547334,
+          "txCount24h": 32030,
+          "priceChange24hPct": 136.42,
+          "poolCreatedAt": "2026-12-05T14:59:02Z",
+          "ageHours": 23.1,
+          "volToTvlRatio": 23808050711118.91,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "BVfKsXcGAb1QZCqfrhNSdZAQLoSeNndFfuisGRXBm4Cg",
+          "name": "P=BQP / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "CQF3Ur9d2Qn8dF9uGR7V4XeR1Hx5xSi1XJ1fqJYn7iNk",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0001078032042,
+          "reserveUsd": 0.000286520832074709,
+          "volume24hUsd": 15644893.3961514,
+          "txCount24h": 33854,
+          "priceChange24hPct": 136.85,
+          "poolCreatedAt": "2026-12-06T05:30:23Z",
+          "ageHours": 8.6,
+          "volToTvlRatio": 54602987443.76,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "Gm5PocCDZnEDNsEPuUTRsXScL4b1SJAPAaQg5GPyH31a",
+          "name": "ACR / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "DE91etJq7RTmBtR2bdJbhSzavFmnyJcSCHoPfkjqKTSa",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 1.5015629408,
+          "reserveUsd": 0.0304,
+          "volume24hUsd": 14414226.6853937,
+          "txCount24h": 33082,
+          "priceChange24hPct": 2946420.41,
+          "poolCreatedAt": "2026-12-05T19:49:58Z",
+          "ageHours": 18.3,
+          "volToTvlRatio": 474152193.6,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        },
+        {
+          "address": "AEUTjLUbjP33nR66DjWqHGb7BsZ6AU66b7m1GHFbNRsP",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Ggt7HLtKZ8yEULHjaQ1nHCNvWjBMZBxDHk8a2x8hQbiq",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00009146573311,
+          "reserveUsd": 6.872540176e-7,
+          "volume24hUsd": 13765029.828953,
+          "txCount24h": 29625,
+          "priceChange24hPct": 73.01,
+          "poolCreatedAt": "2026-12-06T10:55:47Z",
+          "ageHours": 3.2,
+          "volToTvlRatio": 20029027806956.54,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK",
+            "BELOW_1K_GATE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep-leaders",
+      "label": "Deep DEX Leaders",
+      "description": "Established Solana pools with >=$250K reserve depth sorted by 24h trading volume.",
+      "queryParams": "networks=solana&reserve_in_usd_min=250000&sort=h24_volume_usd_desc&page=1",
+      "pools": [
+        {
+          "address": "EDJdCNijPJwEL28mHWQteNDoRC1RfZG1iqB5XezW9bp7",
+          "name": "ՍЅᎠТ / ՍЅᎠТ",
+          "dexId": "meteora-damm-v2",
+          "dexName": "meteora damm v2",
+          "baseTokenMint": "8dusxw3ypZFFQ8Cv5eSY7QqrcyN3JtyEeeQKS5y3DzFv",
+          "quoteTokenMint": "6FUsoDDeG9gUY5taoYoMdhU8hDR2BdDS6oy5GogAuJjD",
+          "baseTokenPriceUsd": 0.822732163,
+          "reserveUsd": 790210143.2825,
+          "volume24hUsd": 386357256.715954,
+          "txCount24h": 13,
+          "priceChange24hPct": 4.47,
+          "poolCreatedAt": "2026-11-30T16:46:49Z",
+          "ageHours": 141.3,
+          "volToTvlRatio": 0.49,
+          "trapFlags": [
+            "UNDER_7D_OHLCV_RISK",
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "name": "SOL / USDC",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "So11111111111111111111111111111111111111112",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 60.8602289493,
+          "reserveUsd": 14052681.9045,
+          "volume24hUsd": 103160804.914684,
+          "txCount24h": 116144,
+          "priceChange24hPct": 9.24,
+          "poolCreatedAt": "2026-05-01T00:00:06Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 7.34,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "3sN82C47zx48oT5DPmAqmo8Vjg1KUibWazDasKdUaeRK",
+          "name": "SLUSD / 92C",
+          "dexId": "meteora",
+          "dexName": "meteora",
+          "baseTokenMint": "92B5Ubkm5JBVGQeEeMnrkmmL6NpAGAirUua62BWAhZyJ",
+          "quoteTokenMint": "92k8rwgvovnWXAC5eE7ASMekSuphLiA9iS16UsAHCdWo",
+          "baseTokenPriceUsd": 1.1486731025,
+          "reserveUsd": 611330647544.0411,
+          "volume24hUsd": 35406706.0980231,
+          "txCount24h": 18,
+          "priceChange24hPct": 21.96,
+          "poolCreatedAt": "2026-10-09T11:06:44Z",
+          "ageHours": 1395,
+          "volToTvlRatio": 0,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r",
+          "name": "cbBTC / USDC",
+          "dexId": "meteora",
+          "dexName": "meteora",
+          "baseTokenMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 45931.1398191575,
+          "reserveUsd": 1468212.1875,
+          "volume24hUsd": 27552644.691417,
+          "txCount24h": 24549,
+          "priceChange24hPct": 6.7,
+          "poolCreatedAt": "2024-11-07T22:38:00Z",
+          "ageHours": 18207.5,
+          "volToTvlRatio": 18.77,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+          "name": "WETH / SOL",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 1417.0514394588,
+          "reserveUsd": 3392770.2251,
+          "volume24hUsd": 26846209.0993208,
+          "txCount24h": 39213,
+          "priceChange24hPct": 9.16,
+          "poolCreatedAt": "2026-05-01T00:00:04Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 7.91,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+          "name": "SOL / USDC",
+          "dexId": "meteora",
+          "dexName": "meteora",
+          "baseTokenMint": "So11111111111111111111111111111111111111112",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 60.8516558214,
+          "reserveUsd": 3483119.6332,
+          "volume24hUsd": 25969541.6866314,
+          "txCount24h": 25543,
+          "priceChange24hPct": 8.79,
+          "poolCreatedAt": "2026-05-01T00:00:06Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 7.46,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+          "name": "SOL / USDC",
+          "dexId": "raydium-clmm",
+          "dexName": "raydium clmm",
+          "baseTokenMint": "So11111111111111111111111111111111111111112",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 60.8602289493,
+          "reserveUsd": 4934948.2981,
+          "volume24hUsd": 24786699.7010475,
+          "txCount24h": 89319,
+          "priceChange24hPct": 9.24,
+          "poolCreatedAt": "2026-05-01T00:00:00Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 5.02,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+          "name": "cbBTC / USDC",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 45693.2662157352,
+          "reserveUsd": 2847875.7586,
+          "volume24hUsd": 24139715.4640571,
+          "txCount24h": 86057,
+          "priceChange24hPct": 6.55,
+          "poolCreatedAt": "2026-05-01T00:00:05Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 8.48,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+          "name": "ZEC / SOL",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 812.6168236611,
+          "reserveUsd": 2602422.3573,
+          "volume24hUsd": 15929052.226801,
+          "txCount24h": 42173,
+          "priceChange24hPct": 0.28,
+          "poolCreatedAt": "2026-05-09T02:35:31Z",
+          "ageHours": 5075.5,
+          "volToTvlRatio": 6.12,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y",
+          "name": "SOL / USDC",
+          "dexId": "meteora",
+          "dexName": "meteora",
+          "baseTokenMint": "So11111111111111111111111111111111111111112",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 60.8254358362,
+          "reserveUsd": 2325153.533,
+          "volume24hUsd": 14635112.3791851,
+          "txCount24h": 6170,
+          "priceChange24hPct": 10.02,
+          "poolCreatedAt": "2026-05-01T00:00:06Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 6.29,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "GTHKH8s82ZR8GTSFZ1dUu6wfdxhy59wpMShxzG5zjiPm",
+          "name": "ZEC / USDC",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 816.9193671283,
+          "reserveUsd": 2705219.1745,
+          "volume24hUsd": 13216799.7741614,
+          "txCount24h": 42002,
+          "priceChange24hPct": 0.88,
+          "poolCreatedAt": "2026-05-01T00:05:06Z",
+          "ageHours": 5270,
+          "volToTvlRatio": 4.89,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+          "name": "USDT / USDC",
+          "dexId": "byreal",
+          "dexName": "byreal",
+          "baseTokenMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 0.9935120797,
+          "reserveUsd": 1084603.2522,
+          "volume24hUsd": 9841285.06841718,
+          "txCount24h": 94146,
+          "priceChange24hPct": -0.76,
+          "poolCreatedAt": "2026-05-01T00:02:19Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 9.07,
+          "trapFlags": []
+        },
+        {
+          "address": "4v8ufj8Hj7UvFgtofQJAtzUud5xomwZfEqfCTHZ4wM72",
+          "name": "cbBTC / WBTC",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+          "quoteTokenMint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "baseTokenPriceUsd": 45927.5292071629,
+          "reserveUsd": 888994.4305,
+          "volume24hUsd": 8292418.29851877,
+          "txCount24h": 47859,
+          "priceChange24hPct": 7.09,
+          "poolCreatedAt": "2024-11-08T00:15:01Z",
+          "ageHours": 18205.9,
+          "volToTvlRatio": 9.33,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+          "name": "WBTC / SOL",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 45734.7219043259,
+          "reserveUsd": 1235032.502,
+          "volume24hUsd": 7412460.8836608,
+          "txCount24h": 97641,
+          "priceChange24hPct": 2.33,
+          "poolCreatedAt": "2026-05-01T00:00:02Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 6,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "BwNJma5cJzn9jobrsc4d7UuWHekjai1B7oUdRzRnVqAM",
+          "name": "SOL / USDC",
+          "dexId": "zerofi",
+          "dexName": "zerofi",
+          "baseTokenMint": "So11111111111111111111111111111111111111112",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 60.82,
+          "reserveUsd": 435382.8795,
+          "volume24hUsd": 7284212.55045447,
+          "txCount24h": 20010,
+          "priceChange24hPct": 9.31,
+          "poolCreatedAt": "2026-05-22T14:21:27Z",
+          "ageHours": 4751.8,
+          "volToTvlRatio": 16.73,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL"
+          ]
+        },
+        {
+          "address": "HDhWhQCBrSh9xNWmNtsTi86eWj3yCoEiaRodjgNydo1b",
+          "name": "cbBTC / SOL",
+          "dexId": "meteora",
+          "dexName": "meteora",
+          "baseTokenMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 45933.0953153047,
+          "reserveUsd": 521715.6049,
+          "volume24hUsd": 6575673.09641277,
+          "txCount24h": 20681,
+          "priceChange24hPct": 6.51,
+          "poolCreatedAt": "2026-01-30T09:02:05Z",
+          "ageHours": 7445.1,
+          "volToTvlRatio": 12.6,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+          "name": "HYPE / SOL",
+          "dexId": "meteora",
+          "dexName": "meteora",
+          "baseTokenMint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 62.0326002967,
+          "reserveUsd": 494481.481,
+          "volume24hUsd": 6534208.16450898,
+          "txCount24h": 21644,
+          "priceChange24hPct": 8.73,
+          "poolCreatedAt": "2026-05-01T00:00:02Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 13.21,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "name": "SOL / USDC",
+          "dexId": "pancakeswap-v3-solana",
+          "dexName": "pancakeswap v3 solana",
+          "baseTokenMint": "So11111111111111111111111111111111111111112",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 60.55,
+          "reserveUsd": 571990.8265,
+          "volume24hUsd": 6016369.60246151,
+          "txCount24h": 228204,
+          "priceChange24hPct": 8.68,
+          "poolCreatedAt": "2026-05-01T00:00:00Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 10.52,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL"
+          ]
+        },
+        {
+          "address": "CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN",
+          "name": "cbBTC / SOL",
+          "dexId": "orca",
+          "dexName": "orca",
+          "baseTokenMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 45925.4143484454,
+          "reserveUsd": 4153672.0947,
+          "volume24hUsd": 5683141.08533205,
+          "txCount24h": 8430,
+          "priceChange24hPct": 6.39,
+          "poolCreatedAt": "2026-05-01T00:00:39Z",
+          "ageHours": 5270.1,
+          "volToTvlRatio": 1.37,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        },
+        {
+          "address": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+          "name": "CRCLx / USDC",
+          "dexId": "raydium-clmm",
+          "dexName": "raydium clmm",
+          "baseTokenMint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 44.5704102089,
+          "reserveUsd": 2186348.3222,
+          "volume24hUsd": 5619497.77765269,
+          "txCount24h": 15762,
+          "priceChange24hPct": 7.16,
+          "poolCreatedAt": "2026-02-11T12:03:53Z",
+          "ageHours": 7154,
+          "volToTvlRatio": 2.57,
+          "trapFlags": [
+            "CLMM_DEPTH_LIMIT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thin-tail",
+      "label": "Thin Long-Tail Active",
+      "description": "Micro-cap active Solana pools ($500–$10K TVL) sorted by 24h transaction velocity.",
+      "queryParams": "networks=solana&reserve_in_usd_min=500&reserve_in_usd_max=10000&sort=h24_tx_count_desc&page=1",
+      "pools": [
+        {
+          "address": "2RSfpku7fRSoB964TsJWNXm3zc1NS89UmNXK6DQETahr",
+          "name": "QBTC / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "HuY8cSA6utZPU3LobnnbHyJFqcRSQpB5nJVoYTyRpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000002356126536,
+          "reserveUsd": 2346.0937,
+          "volume24hUsd": 448020.511810766,
+          "txCount24h": 146703,
+          "priceChange24hPct": -99.53,
+          "poolCreatedAt": "2026-12-05T03:35:56Z",
+          "ageHours": 34.5,
+          "volToTvlRatio": 190.96,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "DVyacAydLEJvsDpmhr9tVWoTdSaWuFhHySkZhDBR64RB",
+          "name": "Warren / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Anjn6HGZhqQZqX9x8kSxhLwUeYZhvUGxQmFbWpBtpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001210002277,
+          "reserveUsd": 1251.4239,
+          "volume24hUsd": 173372.864228997,
+          "txCount24h": 141249,
+          "priceChange24hPct": -95.31,
+          "poolCreatedAt": "2026-12-06T08:49:14Z",
+          "ageHours": 5.3,
+          "volToTvlRatio": 138.54,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "8zQoLi6Hrh9knHP4zrVozFVX7hvr5x3UqHD9zbNuCC2Y",
+          "name": "OFFATLAS / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Dm84Gj8Hsar3ZXTdFbmypKe7NyKCbX9HWCZkt9SGpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001199072331,
+          "reserveUsd": 1261.0211,
+          "volume24hUsd": 98579.9121293437,
+          "txCount24h": 112493,
+          "priceChange24hPct": -95.35,
+          "poolCreatedAt": "2026-12-06T02:02:55Z",
+          "ageHours": 12.1,
+          "volToTvlRatio": 78.17,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "2qV9Py1Y1mBYXKKvMKnbuLJEw1ckvm9Gm6TvJRnJCYTW",
+          "name": "Anthropic / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "DX9YEgUMsggvY1RfyAC1KysMRNwnM7RvbgBJhQigpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001220717596,
+          "reserveUsd": 1260.3334,
+          "volume24hUsd": 148732.406816113,
+          "txCount24h": 82831,
+          "priceChange24hPct": -95.24,
+          "poolCreatedAt": "2026-12-06T08:50:29Z",
+          "ageHours": 5.3,
+          "volToTvlRatio": 118.01,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "Buu7AeSdDenjoVMyEWy1bvbMt3pwQd8zHHcqkVtHVGyW",
+          "name": "QTC / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "GzuUeCdTBC3GsqBJgRr6PuLPk7RFmJkaTXuKARotpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001100746685,
+          "reserveUsd": 1196.7375,
+          "volume24hUsd": 59274.5686717665,
+          "txCount24h": 73367,
+          "priceChange24hPct": -95.66,
+          "poolCreatedAt": "2026-12-05T14:27:31Z",
+          "ageHours": 23.7,
+          "volToTvlRatio": 49.53,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "BdiHRaMiRATfoKbaUvEBA5Xjc8Xcje2MGTBPMAzXMPEn",
+          "name": "MPC / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "8dazv48HsfeWb25qX9LgQLmYFRaf7DfqJTqQk2pfpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001248114531,
+          "reserveUsd": 1237.4144,
+          "volume24hUsd": 112276.267419993,
+          "txCount24h": 70878,
+          "priceChange24hPct": -95.1,
+          "poolCreatedAt": "2026-12-06T08:27:32Z",
+          "ageHours": 5.7,
+          "volToTvlRatio": 90.73,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "97TAapHwHT3n1vpDphEyUJcpsS3yu2Gnvx9mXPjdaG2m",
+          "name": "fomo / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "AR92qu1eDX1QDMbKQpRgqNaeFiMUtcW6HBNYk5mfpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001147136755,
+          "reserveUsd": 1274.1805,
+          "volume24hUsd": 136959.966607689,
+          "txCount24h": 68743,
+          "priceChange24hPct": -95.06,
+          "poolCreatedAt": "2026-12-05T15:18:28Z",
+          "ageHours": 22.8,
+          "volToTvlRatio": 107.49,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "FAMyxMqvjg7DY1knHnJjjvWJn7hNczwb9ouxhb14w5de",
+          "name": "Qbag / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "A8FGd5wArK5kAj4EUzFFkxqU2yV5C8nKyoQNGSZBe3XG",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001162526376,
+          "reserveUsd": 1251.6612,
+          "volume24hUsd": 108360.148574456,
+          "txCount24h": 65330,
+          "priceChange24hPct": -95.51,
+          "poolCreatedAt": "2026-12-06T03:03:27Z",
+          "ageHours": 11.1,
+          "volToTvlRatio": 86.57,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "3StM5AcBN4G9zPXoQ46fAKpzAimiTnnBwy85CM7MCZMi",
+          "name": "TROLLF5 / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "9xeeQ4bGsiT73YQ3RjVdgRMXTFDE7d9GtJ6RndNEpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001202989513,
+          "reserveUsd": 1266.7156,
+          "volume24hUsd": 55116.9858722231,
+          "txCount24h": 62236,
+          "priceChange24hPct": -97.14,
+          "poolCreatedAt": "2026-12-05T10:40:51Z",
+          "ageHours": 27.4,
+          "volToTvlRatio": 43.51,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "ChHJz4gpm8pdL1xtTYGgtMKuGDL95tk8mZZf1uHfN2Jb",
+          "name": "CLDREPLAY / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "7snpX31zTePSk6v7nHEgcPYtjnXMB8CuGamCiyDWpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001167320198,
+          "reserveUsd": 1224.2387,
+          "volume24hUsd": 63450.5694670603,
+          "txCount24h": 57986,
+          "priceChange24hPct": -95.41,
+          "poolCreatedAt": "2026-12-06T04:32:23Z",
+          "ageHours": 9.6,
+          "volToTvlRatio": 51.83,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "5e6fe6n3PcTkvvP2Ej7LExdMEAheF8WdarinQedZUKtN",
+          "name": "QI / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "3Nrf3GWE6EtaivgcG14gLFnz1QPL4Myzng2EwmcHpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001186150632,
+          "reserveUsd": 1255.7569,
+          "volume24hUsd": 110152.483525876,
+          "txCount24h": 56711,
+          "priceChange24hPct": -95.49,
+          "poolCreatedAt": "2026-12-06T06:52:10Z",
+          "ageHours": 7.2,
+          "volToTvlRatio": 87.72,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "HDGtSKud9QrstLWJCmGXRS1B8b4FNdR89dMWmAERsUXC",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Br498LKnxwyehyhTb21Mb2ZefLgUg53RhPiw52rXLyHk",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001174992887,
+          "reserveUsd": 1251.9716,
+          "volume24hUsd": 118670.981768957,
+          "txCount24h": 56026,
+          "priceChange24hPct": -95.27,
+          "poolCreatedAt": "2026-12-05T17:47:32Z",
+          "ageHours": 20.3,
+          "volToTvlRatio": 94.79,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "4Ugzb7UyduytWHgRxVzFELRzEbGMjnTsVwS3xEqACVqa",
+          "name": "EET / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "7KJsCRb37c3KagUw9tvRydXcKTXKpkQvPYgZEG51pump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.00001363047574,
+          "reserveUsd": 7622.7103,
+          "volume24hUsd": 1505135.67072511,
+          "txCount24h": 52633,
+          "priceChange24hPct": -41.95,
+          "poolCreatedAt": "2026-12-05T21:35:05Z",
+          "ageHours": 16.5,
+          "volToTvlRatio": 197.45,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "Cfgiu7ga9wa7PWN9KuvrM81CZ8kUDYyFD2XBiRCTYHuc",
+          "name": "SOL / USDC",
+          "dexId": "hadron",
+          "dexName": "hadron",
+          "baseTokenMint": "So11111111111111111111111111111111111111112",
+          "quoteTokenMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "baseTokenPriceUsd": 60.82,
+          "reserveUsd": 6464.0614,
+          "volume24hUsd": 4480611.49826304,
+          "txCount24h": 51085,
+          "priceChange24hPct": 9.94,
+          "poolCreatedAt": "2026-12-03T22:00:56Z",
+          "ageHours": 64.1,
+          "volToTvlRatio": 693.16,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "2U5mA1yp3m9QxBNYb17AuYu3LTYhz12ULfrkhXxcfFa9",
+          "name": "BUFFVAULT / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "26GMd6w6KG32mthxBHG8MWo83nBoPfQvBki7QMgApump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001156986336,
+          "reserveUsd": 1244.62,
+          "volume24hUsd": 123418.446271142,
+          "txCount24h": 50378,
+          "priceChange24hPct": -95.25,
+          "poolCreatedAt": "2026-12-05T18:21:18Z",
+          "ageHours": 19.8,
+          "volToTvlRatio": 99.16,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "5aEsQTKPW2vUcRLaKRCdEbRaDk71Twx2DoypbtwgEiLT",
+          "name": "FIGHT / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "DUTNWP69SwoJBc3EMoyRy9tj73y4DJSffF2BpiZpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001181765567,
+          "reserveUsd": 1220.6725,
+          "volume24hUsd": 98211.1290574673,
+          "txCount24h": 50040,
+          "priceChange24hPct": -95.33,
+          "poolCreatedAt": "2026-12-06T06:33:49Z",
+          "ageHours": 7.5,
+          "volToTvlRatio": 80.46,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "5WGaM5z15tU2bmccneSvuhBCKKGAh5hmfTXvHVz6NUjC",
+          "name": "Tesla / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "4WnGk1BfSqcGoHawirpyKNSQMsREVsWPNbawwW5apump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001162371933,
+          "reserveUsd": 1225.9427,
+          "volume24hUsd": 98288.1437279253,
+          "txCount24h": 49354,
+          "priceChange24hPct": -95.31,
+          "poolCreatedAt": "2026-12-06T06:28:53Z",
+          "ageHours": 7.6,
+          "volToTvlRatio": 80.17,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "BBFqU7o3vo8A7VwUFA6wNbYE9ggUV1ncdfS9L7N2SGHd",
+          "name": "QRL / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "ZEcyqgNpfWEv8uvP5UPqddA7yKbva5dkMYcE4cCpump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001066325605,
+          "reserveUsd": 1188.5178,
+          "volume24hUsd": 62914.6899110695,
+          "txCount24h": 48005,
+          "priceChange24hPct": -100,
+          "poolCreatedAt": "2026-12-05T01:46:31Z",
+          "ageHours": 36.3,
+          "volToTvlRatio": 52.94,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "GmQMjy9xxGJ5YbpFdppA7v5jdPcd5WHdSB6X8FjnNV2b",
+          "name": "Pinu / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "GocXFZi8bRbybVKwC6AwbDJFYba5e4XrN7Yeorbupump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.0000213749152,
+          "reserveUsd": 9763.1659,
+          "volume24hUsd": 1405048.42387324,
+          "txCount24h": 47787,
+          "priceChange24hPct": -13.22,
+          "poolCreatedAt": "2026-12-06T05:04:20Z",
+          "ageHours": 9,
+          "volToTvlRatio": 143.91,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        },
+        {
+          "address": "7o9zWr87fBRgX1Me7qNNN96K6usJ5ADHzTwSNTa6J1ix",
+          "name": "MrBeast / SOL",
+          "dexId": "pumpswap",
+          "dexName": "pumpswap",
+          "baseTokenMint": "Cz3PNogyCQajeMnsJZ3kwmSCvF8XyeXdCxLhHwkspump",
+          "quoteTokenMint": "So11111111111111111111111111111111111111112",
+          "baseTokenPriceUsd": 0.000001187113382,
+          "reserveUsd": 1229.222,
+          "volume24hUsd": 84105.1631000942,
+          "txCount24h": 46477,
+          "priceChange24hPct": -95.17,
+          "poolCreatedAt": "2026-12-06T02:52:29Z",
+          "ageHours": 11.2,
+          "volToTvlRatio": 68.42,
+          "trapFlags": [
+            "MIRAGE_VOL_TVL",
+            "UNDER_7D_OHLCV_RISK"
+          ]
+        }
+      ]
+    }
+  ]
+}
