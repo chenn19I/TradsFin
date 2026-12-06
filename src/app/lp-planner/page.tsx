@@ -107,7 +107,7 @@ export default function LpPlannerPage() {
               className="h-10 bg-transparent pr-2 text-[13px] font-semibold outline-none"
             >
               {lpCandidates.map((p) => (
-                <option key={p.mint} value={p.mint}>
+                <option key={p.mint} value={p.mint} className="bg-surface text-text">
                   {p.symbol} ({formatUsd(p.markValueUsd, { compact: true })})
                 </option>
               ))}
@@ -187,6 +187,12 @@ export default function LpPlannerPage() {
           <div className="h-60 w-full rounded-[20px] bg-fill p-3">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={priceSeries}>
+                <defs>
+                  <linearGradient id="lpPriceGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--chart-exit-top)" stopOpacity={0.34} />
+                    <stop offset="100%" stopColor="var(--chart-exit-bottom)" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
                 <XAxis
                   dataKey="date"
@@ -227,8 +233,8 @@ export default function LpPlannerPage() {
                   type="monotone"
                   dataKey="close"
                   name="Close"
-                  stroke="var(--forest)"
-                  fill="var(--forest-tint)"
+                  stroke="var(--chart-exit)"
+                  fill="url(#lpPriceGrad)"
                   strokeWidth={2.5}
                 />
               </AreaChart>
@@ -247,6 +253,16 @@ export default function LpPlannerPage() {
           <div className="h-60 w-full rounded-[20px] bg-fill p-3">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={poolBarData}>
+                <defs>
+                  <linearGradient id="lpFeeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--chart-exit-top)" />
+                    <stop offset="100%" stopColor="var(--chart-exit-bottom)" />
+                  </linearGradient>
+                  <linearGradient id="lpIlGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--chart-mark-top)" />
+                    <stop offset="100%" stopColor="var(--chart-mark-bottom)" />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid
                   vertical={false}
                   strokeDasharray="3 3"
@@ -279,13 +295,13 @@ export default function LpPlannerPage() {
                 <Bar
                   dataKey="feeUsd"
                   name="30d Fees"
-                  fill="var(--chart-exit)"
+                  fill="url(#lpFeeGrad)"
                   radius={[7, 7, 2, 2]}
                 />
                 <Bar
                   dataKey="ilUsd"
                   name="30d IL"
-                  fill="var(--chart-mark)"
+                  fill="url(#lpIlGrad)"
                   radius={[7, 7, 2, 2]}
                 />
               </BarChart>
@@ -296,7 +312,7 @@ export default function LpPlannerPage() {
 
       {/* Pools Table with Real Base+Quote Pair Avatars */}
       <section className="card overflow-hidden p-5">
-        <div className="overflow-x-auto">
+        <div className="thin-scrollbar overflow-x-auto">
           <table className="w-full min-w-[780px] border-collapse text-left text-[13px]">
             <thead>
               <tr className="border-b border-line text-[11px] font-semibold uppercase tracking-wider text-muted">
@@ -361,7 +377,7 @@ export default function LpPlannerPage() {
                         +{formatUsd(opp.estimated30dFeeUsd, { compact: true })}
                       </p>
                       <p className="text-muted">
-                        −{formatUsd(opp.realized30dIlUsd, { compact: true })}
+                        −{formatUsd(Math.abs(opp.realized30dIlUsd), { compact: true })}
                       </p>
                     </td>
                     <td className="py-3.5 pr-3 text-right font-mono font-bold">
