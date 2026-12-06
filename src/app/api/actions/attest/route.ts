@@ -9,6 +9,8 @@ import { DEFAULT_ASSUMPTIONS, SOLANA_MEMO_PROGRAM_ID } from "@/core/config";
 import { createSignedSnapshotBundle } from "@/core/attestation";
 import { evaluatePortfolio } from "@/core/models";
 import { isValidSolanaAddress } from "@/core/solana-parser";
+import { checkIpRateLimit } from "@/lib/coingecko/rate-limiter";
+import { getClientIp, sanitizeServerError } from "@/lib/http/security";
 import { loadDemoSnapshotBundle } from "@/lib/snapshots/demo-loader";
 
 export const dynamic = "force-dynamic";
@@ -28,10 +30,18 @@ export async function OPTIONS() {
 }
 
 export async function GET(req: NextRequest) {
-  const presetId = req.nextUrl.searchParams.get("preset") || "dao-treasury";
+  const rate = checkIpRateLimit(getClientIp(req), 20, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { message: `Rate limit exceeded. Retry in ${rate.retryAfterSec}s.` },
+      { status: 429, headers: BLINK_HEADERS }
+    );
+  }
+
+  const rawPreset = req.nextUrl.searchParams.get("preset") || "dao-treasury";
   const bundle = loadDemoSnapshotBundle();
   const preset =
-    bundle.presets.find((p) => p.id === presetId) ?? bundle.presets[0];
+    bundle.presets.find((p) => p.id === rawPreset) ?? bundle.presets[0];
 
   const snapshots = Object.fromEntries(
     preset.holdings
@@ -72,6 +82,14 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const rate = checkIpRateLimit(getClientIp(req), 20, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { message: `Rate limit exceeded. Retry in ${rate.retryAfterSec}s.` },
+      { status: 429, headers: BLINK_HEADERS }
+    );
+  }
+
   let body: { account?: string };
   try {
     body = (await req.json()) as { account?: string };
@@ -90,10 +108,10 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const presetId = req.nextUrl.searchParams.get("preset") || "dao-treasury";
+  const rawPreset = req.nextUrl.searchParams.get("preset") || "dao-treasury";
   const bundle = loadDemoSnapshotBundle();
   const preset =
-    bundle.presets.find((p) => p.id === presetId) ?? bundle.presets[0];
+    bundle.presets.find((p) => p.id === rawPreset) ?? bundle.presets[0];
 
   const snapshots = Object.fromEntries(
     preset.holdings
@@ -113,35 +131,47 @@ export async function POST(req: NextRequest) {
 
   const signed = await createSignedSnapshotBundle(valuation);
 
-  const rpcUrl =
-    process.env.SOLANA_RPC_URL?.trim() || "https://api.mainnet-beta.solana.com";
-  const connection = new Connection(rpcUrl, "confirmed");
-  const feePayer = new PublicKey(account);
+  try {
+    const rpcUrl =
+      process.env.SOLANA_RPC_URL?.trim() || "https://api.mainnet-beta.solana.com";
+    const connection = new Connection(rpcUrl, "confirmed");
+    const feePayer = new PublicKey(account);
 
-  const memoIx = new TransactionInstruction({
-    keys: [{ pubkey: feePayer, isSigner: true, isWritable: false }],
-    programId: new PublicKey(SOLANA_MEMO_PROGRAM_ID),
-    data: Buffer.from(signed.memoText, "utf-8"),
-  });
+    const memoIx = new TransactionInstruction({
+      keys: [{ pubkey: feePayer, isSigner: true, isWritable: false }],
+      programId: new PublicKey(SOLANA_MEMO_PROGRAM_ID),
+      data: Buffer.from(signed.memoText, "utf-8"),
+    });
 
-  const { blockhash } = await connection.getLatestBlockhash("confirmed");
-  const tx = new Transaction({
-    recentBlockhash: blockhash,
-    feePayer,
-  }).add(memoIx);
+    const { blockhash } = await connection.getLatestBlockhash("confirmed");
+    const tx = new Transaction({
+      recentBlockhash: blockhash,
+      feePayer,
+    }).add(memoIx);
 
-  const rawTxBytes = await tx.serialize({
-    requireAllSignatures: false,
-    verifySignatures: false,
-  });
-  const serialized = Buffer.from(rawTxBytes).toString("base64");
+    const rawTxBytes = await tx.serialize({
+      requireAllSignatures: false,
+      verifySignatures: false,
+    });
+    const serialized = Buffer.from(rawTxBytes).toString("base64");
 
-  return NextResponse.json(
-    {
-      type: "transaction",
-      transaction: serialized,
-      message: `Anchor TradsFin snapshot digest ${signed.hashHex.slice(0, 16)} via Solana Memo Program.`,
-    },
-    { headers: BLINK_HEADERS }
-  );
+    return NextResponse.json(
+      {
+        type: "transaction",
+        transaction: serialized,
+        message: `Anchor TradsFin snapshot digest ${signed.hashHex.slice(0, 16)} via Solana Memo Program.`,
+      },
+      { headers: BLINK_HEADERS }
+    );
+  } catch (err) {
+    return NextResponse.json(
+      {
+        message: sanitizeServerError(
+          err,
+          "Solana RPC temporarily unavailable for transaction construction."
+        ),
+      },
+      { status: 503, headers: BLINK_HEADERS }
+    );
+  }
 }
