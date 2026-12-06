@@ -508,6 +508,32 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes price-tick-up {
+  0% {
+    box-shadow: 0 0 0 1px rgba(46, 139, 87, 0.55), 0 0 16px -4px rgba(52, 184, 107, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes price-tick-down {
+  0% {
+    box-shadow: 0 0 0 1px rgba(232, 190, 107, 0.5), 0 0 16px -4px rgba(232, 190, 107, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.price-tick-up {
+  animation: price-tick-up 1.3s ease-out;
+}
+
+.price-tick-down {
+  animation: price-tick-down 1.3s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
