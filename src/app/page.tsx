@@ -239,6 +239,16 @@ export default function OverviewPage() {
           <div className="h-28 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={topChartData} barGap={3}>
+                <defs>
+                  <linearGradient id="overviewMarkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--chart-mark-top)" />
+                    <stop offset="100%" stopColor="var(--chart-mark-bottom)" />
+                  </linearGradient>
+                  <linearGradient id="overviewExitGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--chart-exit-top)" />
+                    <stop offset="100%" stopColor="var(--chart-exit-bottom)" />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid
                   vertical={false}
                   strokeDasharray="3 3"
@@ -263,13 +273,13 @@ export default function OverviewPage() {
                 <Bar
                   dataKey="mark"
                   name="Mark"
-                  fill="var(--chart-mark)"
+                  fill="url(#overviewMarkGrad)"
                   radius={[7, 7, 2, 2]}
                 />
                 <Bar
                   dataKey="exitLow"
                   name="Exit floor"
-                  fill="var(--chart-exit)"
+                  fill="url(#overviewExitGrad)"
                   radius={[7, 7, 2, 2]}
                 />
               </BarChart>
