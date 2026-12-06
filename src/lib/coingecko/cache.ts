@@ -42,6 +42,7 @@ export class MemoryLruCache {
 
 export const TTL_MS = {
   PRICE: 60 * 1000,
+  PRICE_TICK: 25 * 1000,
   POOLS: 10 * 60 * 1000,
   TOKEN_INFO: 15 * 60 * 1000,
   OHLCV: 60 * 60 * 1000,
