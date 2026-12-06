@@ -7,8 +7,11 @@ import { motion } from "framer-motion";
 import {
   AlertCircle,
   Loader2,
+  LogOut,
   Monitor,
   Moon,
+  Pause,
+  Play,
   Search,
   Sun,
   Wallet,
@@ -73,6 +76,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     sourceLabel,
     activePresetId,
     isManualBasket,
+    lastPriceSyncAt,
+    autoSyncEnabled,
+    setAutoSyncEnabled,
     presets,
     tokenDirectory,
     snapshots,
@@ -227,6 +233,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <Wallet className="size-[18px]" aria-hidden="true" />
             </button>
+
+            {wallet.connected && (
+              <button
+                type="button"
+                onClick={() => void wallet.disconnect()}
+                title="Disconnect wallet"
+                aria-label="Disconnect Solana wallet"
+                className="jelly-orb grid size-8 cursor-pointer place-items-center rounded-full text-muted hover:text-text"
+              >
+                <LogOut className="size-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </aside>
       </div>
@@ -385,7 +403,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Quiet Attribution Footer */}
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 px-1 text-[12px] text-muted">
           <CoinGeckoAttribution compact />
-          <span>Not financial advice · Read-only Solana</span>
+          <div className="flex items-center gap-3">
+            {lastPriceSyncAt && (
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                <span>
+                  Synced {lastPriceSyncAt.slice(11, 19)} UTC
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setAutoSyncEnabled((v) => !v)}
+                  title={
+                    autoSyncEnabled
+                      ? "Pause 30s background price sync"
+                      : "Resume 30s background price sync"
+                  }
+                  aria-label={
+                    autoSyncEnabled
+                      ? "Pause auto price sync"
+                      : "Resume auto price sync"
+                  }
+                  className="inline-grid size-5 cursor-pointer place-items-center rounded-full bg-fill text-muted transition hover:text-text"
+                >
+                  {autoSyncEnabled ? (
+                    <Pause className="size-2.5" aria-hidden="true" />
+                  ) : (
+                    <Play className="size-2.5" aria-hidden="true" />
+                  )}
+                </button>
+              </span>
+            )}
+            <span>Not financial advice · Read-only Solana</span>
+          </div>
         </footer>
       </div>
 
