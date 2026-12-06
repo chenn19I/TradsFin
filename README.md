@@ -6,7 +6,6 @@
 - **Live App (Production):** [https://tradsfin.vercel.app](https://tradsfin.vercel.app)
 - **GitHub Repository:** [https://github.com/chenn19I/TradsFin](https://github.com/chenn19I/TradsFin)
 - **3-Minute Demo Walkthrough:** [`docs/demo-script-3min.md`](./docs/demo-script-3min.md)
-- **Hackathon PRD Critique & Upgrades:** [`docs/PRD-critique-and-upgrades.md`](./docs/PRD-critique-and-upgrades.md)
 
 TradsFin replaces misleading spot balances (`price × quantity`) with auditable, **liquidity-adjusted liquidation value**, multi-day exit horizons, LP vs Exit yield reality checks, perpetual funding hedge coverage, and cryptographic Solana proof across long-tail DEX pools, Token-2022 assets, and tokenized RWAs.
 
