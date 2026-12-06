@@ -379,6 +379,16 @@ export default function SimulatorPage() {
               <div className="h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={shockChartData}>
+                    <defs>
+                      <linearGradient id="simNormalGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--chart-mark-top)" />
+                        <stop offset="100%" stopColor="var(--chart-mark-bottom)" />
+                      </linearGradient>
+                      <linearGradient id="simStressedGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--chart-exit-top)" />
+                        <stop offset="100%" stopColor="var(--chart-exit-bottom)" />
+                      </linearGradient>
+                    </defs>
                     <CartesianGrid
                       vertical={false}
                       strokeDasharray="3 3"
@@ -411,13 +421,13 @@ export default function SimulatorPage() {
                     <Bar
                       dataKey="normal"
                       name="Normal"
-                      fill="var(--chart-mark)"
+                      fill="url(#simNormalGrad)"
                       radius={[7, 7, 2, 2]}
                     />
                     <Bar
                       dataKey="stressed"
                       name="Stressed"
-                      fill="var(--chart-exit)"
+                      fill="url(#simStressedGrad)"
                       radius={[7, 7, 2, 2]}
                     />
                   </BarChart>
@@ -425,7 +435,7 @@ export default function SimulatorPage() {
               </div>
             </div>
 
-            <div className="max-h-72 overflow-y-auto rounded-[22px] bg-fill p-4">
+            <div className="thin-scrollbar max-h-72 overflow-y-auto rounded-[22px] bg-fill p-4">
               <p className="mb-2 text-[14px] font-bold">Impact breakdown</p>
               <div className="space-y-2 text-[12px]">
                 {stressResult.positionDeltas.map((d) => (
