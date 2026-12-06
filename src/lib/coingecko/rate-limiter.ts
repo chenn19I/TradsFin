@@ -62,10 +62,25 @@ export class TokenBucketLimiter {
 export const cgAuthenticatedLimiter = new TokenBucketLimiter(12, 8, 8);
 export const cgPublicFallbackLimiter = new TokenBucketLimiter(1, 0.45, 2);
 
+const MAX_TRACKED_IPS = 2000;
 const ipHits = new Map<string, number[]>();
+let opsSincePrune = 0;
+
+function pruneExpiredIps(now: number, windowMs: number): void {
+  const cutoff = now - windowMs;
+  for (const [key, timestamps] of ipHits.entries()) {
+    const active = timestamps.filter((ts) => ts > cutoff);
+    if (active.length === 0) {
+      ipHits.delete(key);
+    } else if (active.length !== timestamps.length) {
+      ipHits.set(key, active);
+    }
+  }
+}
 
 /**
- * Simple sliding-window IP limiter (default 24 analyze requests per minute per IP).
+ * Simple bounded sliding-window IP limiter (default 24 analyze requests per minute per IP).
+ * Caps tracked IPs to MAX_TRACKED_IPS to prevent OOM DoS under spoofed header floods.
  */
 export function checkIpRateLimit(
   ip: string,
@@ -74,16 +89,38 @@ export function checkIpRateLimit(
 ): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now();
   const windowStart = now - windowMs;
-  const recent = (ipHits.get(ip) ?? []).filter((ts) => ts > windowStart);
+  opsSincePrune += 1;
+
+  if (opsSincePrune >= 100 || ipHits.size > MAX_TRACKED_IPS) {
+    opsSincePrune = 0;
+    pruneExpiredIps(now, windowMs);
+  }
+
+  const normalizedIp = ip.slice(0, 64) || "127.0.0.1";
+  const recent = (ipHits.get(normalizedIp) ?? []).filter(
+    (ts) => ts > windowStart
+  );
 
   if (recent.length >= maxRequests) {
     const oldest = recent[0] ?? now;
-    const retryAfterSec = Math.max(1, Math.ceil((oldest + windowMs - now) / 1000));
-    ipHits.set(ip, recent);
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((oldest + windowMs - now) / 1000)
+    );
+    ipHits.delete(normalizedIp);
+    ipHits.set(normalizedIp, recent);
     return { allowed: false, retryAfterSec };
   }
 
   recent.push(now);
-  ipHits.set(ip, recent);
+  ipHits.delete(normalizedIp);
+  ipHits.set(normalizedIp, recent);
+
+  while (ipHits.size > MAX_TRACKED_IPS) {
+    const oldestKey = ipHits.keys().next().value;
+    if (oldestKey === undefined) break;
+    ipHits.delete(oldestKey);
+  }
+
   return { allowed: true, retryAfterSec: 0 };
 }
