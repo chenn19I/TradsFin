@@ -1,84 +1,105 @@
-# TradsFin — Liquidity-Adjusted Solana Portfolio & Execution Risk Engine
+# TradsFin
 
-> **The price on screen isn’t the price you get.**  
-> Official entry for the **Superteam Earn × CoinGecko — "Long Tail: Trading & Financial Markets with Coingecko Data"** hackathon (built from scratch starting December 6, 2026).
+Liquidity-adjusted portfolio valuation and execution risk analysis for Solana tokens.
 
-- **Live App (Production):** [https://tradsfin.vercel.app](https://tradsfin.vercel.app)
-- **GitHub Repository:** [https://github.com/chenn19I/TradsFin](https://github.com/chenn19I/TradsFin)
-- **3-Minute Demo Walkthrough:** [`docs/demo-script-3min.md`](./docs/demo-script-3min.md)
+Live app: [tradsfin.vercel.app](https://tradsfin.vercel.app)
 
-TradsFin replaces misleading spot balances (`price × quantity`) with auditable, **liquidity-adjusted liquidation value**, multi-day exit horizons, LP vs Exit yield reality checks, perpetual funding hedge coverage, and cryptographic Solana proof across long-tail DEX pools, Token-2022 assets, and tokenized RWAs.
+Most portfolio trackers multiply a token's spot price by your balance and call that net worth. On long-tail Solana tokens, that figure is often far from what you would actually receive if you tried to sell. TradsFin pulls on-chain DEX pool depth, daily volume, volatility, holder distribution, and recent swaps to estimate realistic exit proceeds, liquidation timelines, and pool risks.
 
----
+## Preview
 
-## Screenshots
-
-| **Overview — 3D Coverflow Vault & Exit Reality** | **Simulate — Black Swan Crash & Impact Breakdown** |
+| Overview | Stress Simulator |
 | :---: | :---: |
-| ![TradsFin Overview Dashboard](./docs/screenshots/01-overview.png) | ![TradsFin Black Swan Simulator](./docs/screenshots/02-simulator.png) |
-| **LP Plan — 30d Instant Exit vs HODL vs CLMM LP** | **Explore — Live CoinGecko Pro Megafilter Scanner** |
-| ![TradsFin LP Reality Check](./docs/screenshots/03-lp-planner.png) | ![TradsFin Megafilter Scanner](./docs/screenshots/04-explore-megafilter.png) |
+| ![Overview](./docs/screenshots/01-overview.png) | ![Stress Simulator](./docs/screenshots/02-simulator.png) |
+| **LP Planner** | **Pool Explorer** |
+| ![LP Planner](./docs/screenshots/03-lp-planner.png) | ![Pool Explorer](./docs/screenshots/04-explore-megafilter.png) |
 
----
+## Views
 
-## Architecture & Risk Pipeline
+| Route | Focus |
+| --- | --- |
+| `/` | Portfolio mark value vs exit range, total haircut, exit timeline, grade tiers, and flagged tokens |
+| `/positions` | Full holdings breakdown, data-gated assets, and assumption sliders that recalculate locally with zero extra API calls |
+| `/simulator` | Crash scenarios, Whale Race sequential depletion, TWAP tranche sizing, perp funding/basis hedges, and trim-to-USDC rebalancing |
+| `/lp-planner` | 30-day comparison of instant exit, HODL, and full-range or concentrated CLMM LP positions across Raydium, Orca, and Meteora |
+| `/explore` | Pool scanner for abnormal `Vol / TVL` ratios, pools under 48h old, deep/thin markets, and quick `$25K` exit checks |
+| `/report-card` | Backtest comparing model slippage estimates against up to 300 recent swaps per pool |
+| `/attest` | Canonical JSON `SHA-256` snapshot signing, tamper check, `1200x630` PNG export, Solana Memo anchoring, and Blinks action |
 
-### 1. System Architecture
+## Pricing & risk model
 
-```mermaid
-flowchart LR
-    U["User Wallet / Address Search"] --> FE["Next.js App Router UI (7 Pages)"]
-    CG["CoinGecko Pro Onchain & Derivatives API"] --> API["Server API Routes (Zod + Rate Limit + LRU Cache)"]
-    RPC["Solana Mainnet RPC (SPL + Token-2022)"] --> API
-    FIX["Captured Real Snapshot Fixtures (Zero-Key Fallback)"] --> API
-    FE <-->|"JSON Valuation Payloads"| API
-    API --> CORE["Pure TypeScript Quant Core (src/core)"]
-    CORE -->|"Exit Range, Grade, LP IL, Crash, TWAP, Basis"| FE
-    CORE -->|"SHA-256 Digest"| BLINK["Solana Memo Program & Actions Blinks"]
+All valuation math lives in pure TypeScript under [`src/core/`](./src/core/) and runs identically on the server and in the browser.
+
+### Slippage & exit range
+
+Each position is evaluated under two market-impact models, plus pool swap fee `f`:
+
+- Constant-product depth impact (Model A): `s_A = Q / (L/2 + Q)`
+- Square-root volatility law (Model B): `s_B = min(1, k * σ * sqrt(Q / V))`, with default `k = 1.0`
+
+Where `Q` is position mark value in USD, `L` is eligible pool liquidity (TVL), `V` is 30-day median daily volume, and `σ` is daily log-return volatility.
+
+Instead of outputting a single false-precision quote, TradsFin brackets realized proceeds between the worse and better estimate:
+
+- `Exit_low = max(0, Q * (1 - min(1, max(s_A, s_B) + f)))`
+- `Exit_high = max(Exit_low, Q * (1 - min(1, min(s_A, s_B) + f)))`
+
+### Horizon, sizing & LP math
+
+- Days to exit (90% clip): `(0.9 * Q) / (p * V * (1 - h))`, defaulting to `p = 10%` daily participation and `h = 0%` volume haircut. Portfolio exit time is `max(Days_i)`.
+- Max safe trade size: `min(I_max * (L/2) / (1 - I_max), V * (I_max / (k * σ))^2)` at a default `2.0%` impact limit, used to split oversized exits into TWAP tranches.
+- Concentrated liquidity IL: closed-form `[P_a, P_b]` range math evaluated across historical 30-day daily closes (`Full Range`, `±50%`, `±25%`, `±10%`).
+
+### Data gating & confidence grades
+
+Tokens are gated as `Insufficient Data` whenever spot price is missing, no eligible pool clears `$1,000` TVL, OHLCV history has fewer than 7 daily candles, median daily volume is zero, or live quotes are older than 15 minutes.
+
+Valued positions receive a 0-100 score across liquidity (`25`), volume stability (`20`), history depth (`15`), freshness (`10`), holder distribution (`15`), and security flags (`15`), mapped to `A` (`>= 80`), `B` (`65-79`), `C` (`50-64`), and `D` (`< 50`). Concentrated liquidity pools are capped at raw grade `B`, and pools with fewer than 20 large historical trades or a Report Card median error above `3.0 pp` drop one tier.
+
+### Caveats
+
+- Concentrated liquidity pools (Orca Whirlpools, Raydium CLMM, Meteora DLMM) report total TVL rather than active tick depth at spot, so raw confidence grades are capped at `B`.
+- Base portfolio exit value sums independent single-asset liquidations; correlated market drawdowns are modeled separately in `/simulator`.
+- High `24h Vol / TVL` alerts (`> 10x`) are heuristic liquidity-mirage flags, not proof of wash trading.
+- Token-2022 transfer fees (`transferFeeConfig`) and TradFi market-hour closures on tokenized RWAs are surfaced as warnings and score penalties rather than subtracted as DEX swap fees.
+- Report Card backtests evaluate historical swaps against current pool TVL because per-minute historical reserve snapshots are not available from the upstream API.
+- 30-day LP projections extrapolate recent 24h fee turnover across historical price closes without modeling TVL dilution from your own deposit.
+
+## Architecture & data sources
+
+Next.js App Router serves the UI and API routes (`/api/analyze`, `/api/prices`, `/api/presets`, `/api/megafilter`, `/api/derivatives`, `/api/market-pulse`, `/api/health`, `/api/actions/attest`, and `/actions.json`).
+
+Market data adapters in [`src/lib/coingecko/`](./src/lib/coingecko/) query CoinGecko Onchain and Derivatives endpoints server-side (`token_price`, `tokens/multi`, `tokens/{address}/info`, `tokens/{address}/pools`, `pools/{pool}/ohlcv/day`, `pools/{pool}/trades`, `trending_pools`, `pools/megafilter`, and `/derivatives`) with Zod response validation, rate limiting, 12s upstream timeouts, and LRU caching. When `COINGECKO_API_KEY` is configured on the server, the UI also syncs spot prices every 30 seconds while the tab is visible via `POST /api/prices`. Without an API key, live requests fall back to public GeckoTerminal v2 limits, and captured snapshots under [`fixtures/`](./fixtures/) keep preset portfolios usable offline.
+
+Solana reads in [`src/lib/solana/`](./src/lib/solana/) and [`src/core/solana-parser.ts`](./src/core/solana-parser.ts) use `@solana/web3.js` read-only to fetch native SOL, SPL Token, and Token-2022 balances with `BigInt` decimal scaling, parse `transferFeeConfig` extensions, exclude NFTs (`decimals === 0` and raw balance `1`), and separate sub-`$1` dust. Connecting Phantom, Solflare, or Backpack only requests the public key unless you explicitly sign a Memo Program attestation (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`) or trigger `/api/actions/attest`.
+
+```text
+src/
+  core/          Pure TS valuation, stress, LP, basis, optimizer, parser & attestation math
+  lib/
+    coingecko/   Server API client, Zod schemas, LRU cache, rate limiter, megafilter & derivatives
+    solana/      Mainnet RPC balance reader & browser wallet adapter
+    http/        Proxy-aware IP extraction & upstream error sanitization
+    jupiter/     Optional Jupiter Quote API cross-check helper
+    snapshots/   Offline JSON fixture loader
+  app/           Next.js pages & API route handlers
+  components/    Charts, modals, layout shell & portfolio state provider
+fixtures/        Captured Solana market, megafilter & derivatives snapshots
+tests/           Vitest unit, security & fixture tests
 ```
 
-### 2. Hard Data-Honesty Gate & Model Calibration Flow
+## Running locally
 
-```mermaid
-flowchart TD
-    IN["Solana Token Position + Pool Snapshots"] --> PRICE{"Spot Price Present?"}
-    PRICE -->|"No"| GATE["Gate: Insufficient Data (NO_PRICE)"]
-    PRICE -->|"Yes"| POOL{"Eligible DEX Pool >= $1,000 TVL?"}
-    POOL -->|"No"| GATE2["Gate: Insufficient Data (NO_POOL / BELOW_MIN_LIQ)"]
-    POOL -->|"Yes"| HIST{"OHLCV >= 7d & Median Vol > 0 & Fresh <= 15m?"}
-    HIST -->|"No"| GATE3["Gate: Insufficient Data (INSUFFICIENT_OHLCV / STALE)"]
-    HIST -->|"Yes"| MODELS["Dual Impact Engine: Model A (CPMM) & Model B (Sqrt Law)"]
-    MODELS --> RC{"Model Report Card Audit (n >= 20 Large Swaps)"}
-    RC -->|"Median Error > 3.0 pp or n < 20"| PEN["Downgrade Confidence Grade by -1 Tier"]
-    RC -->|"Calibrated <= 3.0 pp"| OK["Keep Raw Confidence Grade (A-D)"]
-    PEN --> OUT["Output Honest Exit Range + Days to Exit + Haircut"]
-    OK --> OUT
-```
-
----
-
-## Quick Start (< 5 Minutes)
-
-### Option A — Instant Demo Snapshot Mode (Zero API Keys Required)
-
-Demo Mode runs on real captured CoinGecko Pro / GeckoTerminal Solana market snapshots stored in [`fixtures/demo-snapshots.json`](./fixtures/demo-snapshots.json), [`fixtures/megafilter-snapshot.json`](./fixtures/megafilter-snapshot.json), and [`fixtures/derivatives-snapshot.json`](./fixtures/derivatives-snapshot.json) with explicit `captured_at` UTC timestamps and **zero fabricated numbers**:
+Snapshot mode works out of the box with no API keys using the captured fixtures in [`fixtures/`](./fixtures/):
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open **http://localhost:3000** (or visit **[https://tradsfin.vercel.app](https://tradsfin.vercel.app)**).
+Open [http://localhost:3000](http://localhost:3000).
 
-### Option B — Live Wallet & Live CoinGecko Pro Mode
-
-Copy [`.env.example`](./.env.example) to `.env.local` (`.env.local` is ignored by `.gitignore` — **never commit real API keys**):
-
-```bash
-cp .env.example .env.local
-```
-
-Set server-only variables in `.env.local`:
+To enable live CoinGecko data and a custom Solana RPC endpoint, copy [`.env.example`](./.env.example) to `.env.local` and set your keys (`.env.local` is gitignored):
 
 ```env
 COINGECKO_API_KEY=your_key_here
@@ -88,93 +109,17 @@ NEXT_PUBLIC_SOLANA_CLUSTER=mainnet-beta
 NEXT_PUBLIC_SOLANA_RPC_PUBLIC=https://api.mainnet-beta.solana.com
 ```
 
-> When `COINGECKO_API_KEY` is configured on the server, `/api/analyze`, `/api/megafilter`, `/api/derivatives`, `/api/market-pulse`, and `/api/presets` query CoinGecko Pro endpoints live by default (`mode: "auto"`). If omitted, Live Mode gracefully falls back to public GeckoTerminal v2 rate limits while Demo Snapshot Mode remains 100% functional.
-
----
-
-## How CoinGecko API is Used
-
-All CoinGecko calls execute strictly server-side (`src/lib/coingecko/`) with Zod response validation (`schemas.ts`), token-bucket concurrency/rate limiting (`<= 6 req/s`), and tiered LRU caching (`60s` spot prices, `2m` megafilter, `5m` trades/derivatives, `10m` pools, `15m` token info, `1h` OHLCV):
-
-| CoinGecko Endpoint | Purpose in TradsFin |
-| --- | --- |
-| `GET /onchain/simple/networks/solana/token_price/{addresses}` | Batch spot USD prices + 24h price change (`include_24hr_price_change=true`) for Mark Value and live freshness enforcement |
-| `GET /onchain/networks/solana/tokens/multi/{addresses}` | Batch token symbols, names, decimals, and official CoinGecko token logos |
-| `GET /onchain/networks/solana/tokens/{address}/info` | Trust signals (`gt_score`, `gt_verified`, `freeze_authority`, `is_honeypot`, Top-10 holder concentration) driving **Confidence Grade** and **Whale Race** |
-| `GET /onchain/networks/solana/tokens/{address}/pools` | Anti-spoof pool selection preferring verified `USDC`/`USDT`/`SOL` quote pools with deepest real TVL, fee tiers, and CLMM vs AMM detection |
-| `GET /onchain/networks/solana/pools/{pool}/ohlcv/day` | 30-day daily candles for log-return volatility (`σ`), median daily volume (`V`), volume stability CV, and 30d CLMM **Time-in-Range %** |
-| `GET /onchain/networks/solana/pools/{pool}/trades` | Up to 300 recent swaps to compute realized vs predicted impact error in the **Model Report Card** (`/report-card`) |
-| `GET /onchain/networks/solana/trending_pools` | Real-time Solana pool momentum, volume/TVL ratios, and token avatars on `/explore` |
-| `GET /onchain/pools/megafilter` *(Analyst/Pro exclusive)* | Multi-filter DEX scanner (`/explore`) surfacing `Liquidity Mirage Traps`, `Fresh Launches <48h`, `Deep DEX Leaders`, and `Thin Long-Tail Active` |
-| `GET /derivatives?include_tickers=unexpired` | Perpetual open interest, 8h funding rates, and spot-perp basis for **Perp Funding & Basis Hedge Radar** (`/simulator`) |
-
----
-
-## How Solana is Used
-
-1. **Read-Only On-Chain Balance & Program Parsing (`src/lib/solana/rpc.ts`, `src/core/solana-parser.ts`)**: Reads native `SOL` (`getBalance`), legacy SPL accounts (`TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`), and Token-2022 accounts (`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`) via `@solana/web3.js` using exact `BigInt` decimal scaling.
-2. **Token-2022 Transfer Fee Detection**: Parses `transferFeeConfig` extensions on Token-2022 mints (e.g., `BERN` `2.69%`) and surfaces transfer-tax warnings directly in position audits.
-3. **NFT & Dust Hygiene**: Excludes NFTs (`decimals === 0 && rawAmount === 1`) from fungible liquidity math and separates sub-`$1` dust holdings cleanly.
-4. **Read-Only Browser Wallet Connect (`src/lib/solana/wallet-provider.tsx`)**: Connects Phantom, Solflare, or Backpack by requesting only the public key (never requests keys/seed phrases; transactions are constructed only when the user explicitly initiates attestation).
-5. **Solana Memo Program Attestation (`/attest`)**: Computes a canonical sorted-JSON `SHA-256` digest of the valuation report and allows anchoring `TRADSFIN:v1:<hash16>|...` on-chain via **`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`**, complete with a built-in client-side tamper verifier.
-6. **Solana Actions & Blinks (`/actions.json`, `/api/actions/attest`)**: Exposes a spec-compliant Solana Action endpoint (`X-Action-Version: 2.2`) so any compatible wallet or Blink client can inspect the liquidity audit summary and sign the Memo attestation transaction directly.
-
----
-
-## Alignment with Track Criteria (*Long Tail: Trading & Financial Markets with Coingecko Data*)
-
-| Judging Criterion | How TradsFin Delivers |
-| --- | --- |
-| **Usefulness** | Solves a weekly pain point for **Solana DAO treasuries, active traders & LPs**: knowing real exit capacity (`Exit Range` & `Days to Exit`) and whether providing CLMM LP fees covers immediate exit slippage. |
-| **CoinGecko Data at Work** | 9 live CoinGecko Onchain, Trending, Exclusive Megafilter, and Derivatives endpoints directly drive impact math, Confidence Grades, wash-trade detection, RWA open/closed status, and perp hedging. |
-| **Execution** | End-to-end production Next.js app ([live on Vercel](https://tradsfin.vercel.app)), 7 interactive pages, 7 server API routes, zero-key Demo Snapshot Mode, plus 38 passing Vitest unit & fixture-integrity tests. |
-| **Solana Integration** | Real Solana mainnet RPC parsing (`SPL` + `Token-2022` `transferFeeConfig`), Phantom/Solflare/Backpack wallet connect, Solana **Memo Program** anchoring, and **Solana Actions / Blinks**. |
-| **Design & Demo** | Clean dark-emerald & porcelain glass UI with interactive 3D Coverflow Vault cards, token sparklines, 1200×630 shareable PNG Truth Card receipts, and structured [`3-minute script`](./docs/demo-script-3min.md). |
-| **This Track's Lens** | **Numbers right & risk visible**: Dual slippage bounds (`Model A CPMM` vs `Model B Sqrt`), hard `"Insufficient Data"` honesty gates, historical trade **Model Report Card** self-auditing, and clickable provenance on every metric. |
-
----
-
-## Quantitative Methodology & Disclosed Limitations
-
-All core financial math lives strictly in pure TypeScript modules under [`src/core/`](./src/core/):
-
-- **Model A (Constant-Product Impact):** `s_A = Q / (L/2 + Q)`
-- **Model B (Square-Root Volatility Law):** `s_B = min(1, k · σ · sqrt(Q / V))` (`k = 1.0`)
-- **Conservative–Optimistic Exit Range:** `Exit_low = max(0, Q · (1 - min(1, max(s_A, s_B) + f)))`, `Exit_high = max(Exit_low, Q · (1 - min(1, min(s_A, s_B) + f)))`
-- **Days to Exit (90%):** `(0.9 × Q) / (p · V · (1 − h))` (default participation `p = 10%`, volume haircut `h = 0%`). Portfolio Days = `max(Days_i)`.
-- **Max Safe Trade Size & TWAP Escape:** `min(I_max·(L/2)/(1 - I_max), V·(I_max / (k·σ))²)` (`I_max = 2.0%`), splitting large exits into safe staggered tranches.
-- **Full-Range & Concentrated CLMM LP Impermanent Loss:** Exact Uniswap v3/CLMM `[P_a, P_b]` formulas across Orca Whirlpools, Raydium CLMM, and Meteora DLMM (`±50%`, `±25%`, `±10%`, Full Range).
-- **Confidence Grade (0–100):** Liquidity (`25`) + Volume CV (`20`) + History (`15`) + Freshness (`10`) + Holders (`15`) + Security (`15`). Thresholds: `A >= 80`, `B = 65–79`, `C = 50–64`, `D < 50`. CLMM/unknown pools cap raw grade at `B`; insufficient trade history (`n < 20`) or median error `> 3.0 pp` lowers grade by 1 tier.
-
-### Disclosed Limitations
-1. Concentrated liquidity (CLMM / Whirlpool / DLMM) total pool TVL does not equal per-tick depth at spot; CLMM pools carry a mandatory raw grade cap (`B`) and explicit UI warnings.
-2. Portfolio base Exit Value sums independent single-asset exits; correlated drawdown risk is modeled explicitly in the **Black Swan Crash Simulator** (`/simulator`).
-3. Wash-trading flags (`24h Vol / TVL > 10×`) are heuristic liquidity risk alerts, not cryptographic proof of wash trading.
-4. Token-2022 transfer fees and RWA reference market-hour closures (`OPEN` / `EXTENDED` / `CLOSED`) are surfaced and penalized in risk scoring rather than subtracted as DEX pool fees.
-5. Report Card backtests evaluate historical swaps against current pool depth `L` because per-minute historical reserve depth snapshots are not available.
-6. 30d LP Reality Check projects current 24h fee turnover across historical 30d OHLCV closes without modeling future TVL dilution from depositing `Q`.
-
----
-
-## Testing & Verification
+### Scripts
 
 ```bash
-pnpm run typecheck
-pnpm test
-pnpm build
+pnpm run typecheck          # TypeScript check
+pnpm test                   # Run Vitest suite (8 files, 43 tests)
+pnpm build                  # Production build
+pnpm run capture-snapshot   # Refresh offline fixtures from live APIs
 ```
 
-[`tests/`](./tests/) verifies `TC-01` analytical math proofs, monotonicity invariants, `"Insufficient Data"` honesty gates, Report Card error computation & `-1` grade downgrades, `BigInt` SPL/Token-2022 parsing, Black Swan & Whale Race simulations, CLMM IL & Time-in-Range math, Perp Funding/Basis matching, Auto-De-Risk rebalancing, SHA-256 tamper detection, and real snapshot fixture integrity (`7 test files`, `38 tests passing`).
+## Notes
 
----
+Market data is powered by [CoinGecko](https://www.coingecko.com/en/api) and [GeckoTerminal](https://www.geckoterminal.com).
 
-## Built Since December 1, 2026
-
-All architecture, math modules ([`src/core/`](./src/core/)), server CoinGecko/Solana RPC adapters ([`src/lib/`](./src/lib/)), API routes, custom studio 3D glass/jelly assets ([`public/`](./public/)), snapshot capture scripts, and Vitest test suites were built from scratch starting **December 6, 2026** for the **Superteam Earn × CoinGecko Long Tail Hackathon** (single-track entry: *Trading & Financial Markets with Coingecko Data*).
-
----
-
-## Attribution & Disclaimer
-
-- **Data powered by [CoinGecko](https://www.coingecko.com/en/api)** · **[GeckoTerminal](https://www.geckoterminal.com)** — visible in app footers, truth cards, and API provenance popovers per the CoinGecko API Attribution Guide.
-- **Not financial advice.** TradsFin is an open-source liquidity valuation, risk-estimation, and execution-sizing tool; it does not predict prices, custody funds, or execute swaps.
+TradsFin is an estimation and risk analysis tool. It does not custody funds, execute swaps, or give financial advice.
