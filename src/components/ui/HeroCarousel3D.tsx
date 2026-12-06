@@ -68,20 +68,23 @@ function SpotlightPositionCard({
       />
 
       <div className="relative flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <div className="rounded-full bg-white/15 p-0.5 ring-1 ring-white/25">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="shrink-0 rounded-full bg-white/15 p-0.5 ring-1 ring-white/25">
             <TokenAvatar src={pos.logoUrl} symbol={pos.symbol} size={36} />
           </div>
-          <div>
-            <span className="title-chunky block text-[21px] text-white">
+          <div className="min-w-0">
+            <span className="title-chunky block truncate text-[21px] text-white">
               {pos.symbol}
             </span>
-            <span className="font-mono text-[11px] text-white/75 tabular-nums">
-              {formatUsd(pos.priceUsd)}
-              {typeof pos.priceChange24hPct === "number"
-                ? ` · ${pos.priceChange24hPct >= 0 ? "+" : ""}${pos.priceChange24hPct.toFixed(1)}%`
-                : ""}
-            </span>
+            <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-white/80 tabular-nums">
+              <span className="truncate">{formatUsd(pos.priceUsd)}</span>
+              {typeof pos.priceChange24hPct === "number" && (
+                <span className="shrink-0 rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  {pos.priceChange24hPct >= 0 ? "+" : ""}
+                  {pos.priceChange24hPct.toFixed(1)}%
+                </span>
+              )}
+            </div>
           </div>
         </div>
         <GradeBadge grade={pos.confidence.grade} compact />
@@ -92,9 +95,10 @@ function SpotlightPositionCard({
         <p className="mt-0.5 font-mono text-[26px] font-bold text-white tabular-nums">
           {formatUsd(pos.exitValueLowUsd, { compact: true })}
         </p>
-        <p className="mt-1 font-mono text-[12px] text-white/80 tabular-nums">
-          Mark {formatUsd(pos.markValueUsd, { compact: true })} · −
-          {formatPct(pos.haircutPct, 1)} · {pos.daysToExitLabel}
+        <p className="mt-1 truncate font-mono text-[12px] text-white/80 tabular-nums">
+          {compactPeek
+            ? `Mark ${formatUsd(pos.markValueUsd, { compact: true })} · −${formatPct(pos.haircutPct, 1)}`
+            : `Mark ${formatUsd(pos.markValueUsd, { compact: true })} · −${formatPct(pos.haircutPct, 1)} · ${pos.daysToExitLabel}`}
         </p>
       </div>
     </div>
@@ -127,15 +131,38 @@ export function HeroCarousel3D({
   const currentSlide = slides[current];
   const nextSlide = slides[nextIdx];
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveIdx((i) => (i - 1 + total) % total);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveIdx((i) => (i + 1) % total);
+    }
+  };
+
   return (
-    <div className="relative flex w-full max-w-[580px] flex-col items-center gap-2">
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Liquidity vault and top slippage positions"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      className="relative flex w-full max-w-[620px] flex-col items-center gap-2 outline-none"
+    >
       <div className="relative flex h-[252px] w-full items-center justify-center [perspective:1200px]">
+        {/* Ambient radial emerald glow behind active slide */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute h-48 w-64 rounded-full bg-forest-glow/20 blur-3xl"
+        />
+
         {/* Left Navigation Orb */}
         <button
           type="button"
           aria-label="Previous 3D slide"
           onClick={() => setActiveIdx((i) => (i - 1 + total) % total)}
-          className="jelly-orb z-20 grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-text"
+          className="jelly-orb z-30 grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-text"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -149,14 +176,14 @@ export function HeroCarousel3D({
               type="button"
               aria-label="Bring previous card to focus"
               onClick={() => setActiveIdx(prevIdx)}
-              initial={prefersReduced ? false : { opacity: 0.35, scale: 0.74 }}
+              initial={prefersReduced ? false : { opacity: 0.35, scale: 0.72 }}
               animate={{
-                x: -162,
-                scale: 0.78,
+                x: -176,
+                scale: 0.76,
                 rotateY: prefersReduced ? 0 : 22,
                 opacity: 0.56,
               }}
-              whileHover={prefersReduced ? undefined : { opacity: 0.82, scale: 0.82 }}
+              whileHover={prefersReduced ? undefined : { opacity: 0.84, scale: 0.8 }}
               transition={{ type: "spring", stiffness: 260, damping: 26 }}
               className="absolute z-10 hidden cursor-pointer sm:block"
             >
@@ -204,14 +231,14 @@ export function HeroCarousel3D({
               type="button"
               aria-label="Bring next card to focus"
               onClick={() => setActiveIdx(nextIdx)}
-              initial={prefersReduced ? false : { opacity: 0.35, scale: 0.74 }}
+              initial={prefersReduced ? false : { opacity: 0.35, scale: 0.72 }}
               animate={{
-                x: 162,
-                scale: 0.78,
+                x: 176,
+                scale: 0.76,
                 rotateY: prefersReduced ? 0 : -22,
                 opacity: 0.56,
               }}
-              whileHover={prefersReduced ? undefined : { opacity: 0.82, scale: 0.82 }}
+              whileHover={prefersReduced ? undefined : { opacity: 0.84, scale: 0.8 }}
               transition={{ type: "spring", stiffness: 260, damping: 26 }}
               className="absolute z-10 hidden cursor-pointer sm:block"
             >
@@ -229,7 +256,7 @@ export function HeroCarousel3D({
           type="button"
           aria-label="Next 3D slide"
           onClick={() => setActiveIdx((i) => (i + 1) % total)}
-          className="jelly-orb z-20 grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-text"
+          className="jelly-orb z-30 grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-text"
         >
           <ChevronRight className="size-4" />
         </button>
