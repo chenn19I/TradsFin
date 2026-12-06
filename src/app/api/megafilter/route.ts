@@ -1,15 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCoinGeckoSourceStatus } from "@/lib/coingecko/client";
-import { getMegafilterPools } from "@/lib/coingecko/megafilter";
+import {
+  getMegafilterPools,
+  MEGAFILTER_PRESET_META,
+} from "@/lib/coingecko/megafilter";
 import { checkIpRateLimit } from "@/lib/coingecko/rate-limiter";
+import { getClientIp, sanitizeServerError } from "@/lib/http/security";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
+const ALLOWED_DEX_FILTERS = new Set([
+  "all",
+  "raydium",
+  "orca",
+  "meteora",
+  "pump",
+]);
+
 export async function GET(req: NextRequest) {
-  const clientIp =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
-  const rate = checkIpRateLimit(clientIp, 30, 60_000);
+  const rate = checkIpRateLimit(getClientIp(req), 30, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(
       { error: `Rate limit exceeded. Retry in ${rate.retryAfterSec}s.` },
@@ -17,8 +27,12 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const presetId = req.nextUrl.searchParams.get("preset") || "mirage-traps";
-  const dexFilter = req.nextUrl.searchParams.get("dex") || "all";
+  const rawPreset = req.nextUrl.searchParams.get("preset") || "mirage-traps";
+  const rawDex = req.nextUrl.searchParams.get("dex") || "all";
+  const presetId =
+    rawPreset in MEGAFILTER_PRESET_META ? rawPreset : "mirage-traps";
+  const dexFilter = ALLOWED_DEX_FILTERS.has(rawDex) ? rawDex : "all";
+
   const liveParam = req.nextUrl.searchParams.get("live");
   const explicitLive = liveParam === "true";
   const live =
@@ -42,10 +56,7 @@ export async function GET(req: NextRequest) {
     }
     return NextResponse.json(
       {
-        error:
-          err instanceof Error
-            ? err.message
-            : "Failed to fetch Megafilter pools.",
+        error: sanitizeServerError(err, "Failed to fetch Megafilter pools."),
       },
       { status: 500 }
     );
