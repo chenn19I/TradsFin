@@ -28,6 +28,10 @@
   --shadow: rgba(11, 36, 22, 0.09);
   --chart-mark: #cfd9d3;
   --chart-exit: #15803d;
+  --chart-mark-top: #dce6e0;
+  --chart-mark-bottom: #bfc9c3;
+  --chart-exit-top: #1d9a54;
+  --chart-exit-bottom: #0d4b2b;
 
   /* Harmonized Light Mode Risk Tiles */
   --tile-emerald: #dff3e7;
@@ -129,6 +133,10 @@
     --shadow: rgba(0, 0, 0, 0.5);
     --chart-mark: #2f3e36;
     --chart-exit: #34b86b;
+    --chart-mark-top: #3e5247;
+    --chart-mark-bottom: #212d27;
+    --chart-exit-top: #52e28d;
+    --chart-exit-bottom: #197340;
 
     --tile-emerald: #102a1c;
     --tile-emerald-ink: #a3e4bc;
@@ -219,6 +227,10 @@
   --shadow: rgba(0, 0, 0, 0.5);
   --chart-mark: #2f3e36;
   --chart-exit: #34b86b;
+  --chart-mark-top: #3e5247;
+  --chart-mark-bottom: #212d27;
+  --chart-exit-top: #52e28d;
+  --chart-exit-bottom: #197340;
 
   --tile-emerald: #102a1c;
   --tile-emerald-ink: #a3e4bc;
@@ -317,8 +329,19 @@ body {
 
 .card {
   background: var(--surface);
+  border: 1px solid var(--line-soft);
   box-shadow: var(--card-shadow);
   border-radius: 28px;
+}
+
+.card-interactive {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--line);
+  box-shadow: var(--jelly-surface-hover);
 }
 
 .material {
@@ -354,12 +377,14 @@ body {
 }
 
 .jelly-emerald {
-  background: linear-gradient(148deg, #176c40 0%, #0d4b2b 52%, #072b18 100%);
+  background: linear-gradient(148deg, #1b7847 0%, #0d4b2b 52%, #072b18 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
-    inset 0 -3px 10px rgba(0, 0, 0, 0.3),
-    0 18px 36px -14px rgba(8, 56, 31, 0.48),
-    0 6px 14px -4px rgba(13, 74, 43, 0.22);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.32),
+    0 18px 36px -14px rgba(8, 56, 31, 0.5),
+    0 6px 14px -4px rgba(13, 74, 43, 0.24),
+    0 0 28px -8px rgba(46, 139, 87, 0.28);
   color: #ffffff;
 }
 
@@ -454,6 +479,29 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
 
 .tabular-nums {
