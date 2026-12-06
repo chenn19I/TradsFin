@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, RefreshCw } from "lucide-react";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
 import { GradeBadge } from "@/components/ui/GradeBadge";
 import { HeroCarousel3D } from "@/components/ui/HeroCarousel3D";
@@ -19,10 +19,17 @@ import { JellyIcon } from "@/components/ui/JellyIcon";
 import { MiniSparkline } from "@/components/ui/MiniSparkline";
 import { ProvenancePopover } from "@/components/ui/ProvenancePopover";
 import { TokenAvatar } from "@/components/ui/TokenAvatar";
-import { formatPct, formatUsd } from "@/lib/format";
+import { formatPct, formatTimestampUtc, formatUsd } from "@/lib/format";
 
 export default function OverviewPage() {
-  const { portfolio, setSelectedPositionMint } = useTradsFin();
+  const {
+    portfolio,
+    setSelectedPositionMint,
+    priceFlashByMint,
+    syncPricesNow,
+    syncingPrices,
+    lastPriceSyncAt,
+  } = useTradsFin();
   const [listTab, setListTab] = useState<"haircut" | "flagged">("haircut");
 
   if (!portfolio) {
@@ -140,7 +147,26 @@ export default function OverviewPage() {
       {/* RIGHT TOP: EXIT TODAY */}
       <section className="card flex flex-col gap-4 p-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-[20px] font-bold">Exit today</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-[20px] font-bold">Exit today</h2>
+            <button
+              type="button"
+              onClick={() => void syncPricesNow()}
+              title={
+                lastPriceSyncAt
+                  ? `Synced ${formatTimestampUtc(lastPriceSyncAt)}`
+                  : "Sync latest prices"
+              }
+              aria-label="Sync latest prices"
+              className="jelly-orb grid size-7 cursor-pointer place-items-center rounded-full text-muted hover:text-text"
+            >
+              <RefreshCw
+                className={`size-3.5 ${
+                  syncingPrices ? "animate-spin text-forest-ink" : ""
+                }`}
+              />
+            </button>
+          </div>
           <Link
             href="/positions"
             className="text-[13px] font-semibold text-muted transition hover:text-text"
@@ -316,13 +342,21 @@ export default function OverviewPage() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          {displayedRows.map((pos) => (
-            <button
-              key={pos.mint}
-              type="button"
-              onClick={() => setSelectedPositionMint(pos.mint)}
-              className="jelly-surface jelly-surface-interactive flex w-full cursor-pointer items-center justify-between gap-3 rounded-[20px] bg-fill px-4 py-3 text-left"
-            >
+          {displayedRows.map((pos) => {
+            const flash = priceFlashByMint[pos.mint];
+            return (
+              <button
+                key={pos.mint}
+                type="button"
+                onClick={() => setSelectedPositionMint(pos.mint)}
+                className={`jelly-surface jelly-surface-interactive flex w-full cursor-pointer items-center justify-between gap-3 rounded-[20px] bg-fill px-4 py-3 text-left ${
+                  flash === "up"
+                    ? "price-tick-up"
+                    : flash === "down"
+                    ? "price-tick-down"
+                    : ""
+                }`}
+              >
               <div className="flex min-w-0 items-center gap-3">
                 <TokenAvatar
                   src={pos.logoUrl}
@@ -379,7 +413,8 @@ export default function OverviewPage() {
                 </div>
               </div>
             </button>
-          ))}
+            );
+          })}
         </div>
 
         <Link
