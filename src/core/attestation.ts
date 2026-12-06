@@ -1,5 +1,8 @@
 import type { PortfolioValuation } from "./types";
 
+const FORBIDDEN_PROTO_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const MAX_ATTESTATION_JSON_BYTES = 256_000;
+
 /**
  * Deterministic canonical JSON serialization (sorted object keys recursively)
  * so SHA-256 verification produces identical digests across browser and Node.js.
@@ -12,7 +15,9 @@ export function canonicalJsonStringify(value: unknown): string {
     return `[${value.map((v) => canonicalJsonStringify(v)).join(",")}]`;
   }
   const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj).sort();
+  const keys = Object.keys(obj)
+    .filter((k) => !FORBIDDEN_PROTO_KEYS.has(k))
+    .sort();
   const entries = keys
     .filter((k) => obj[k] !== undefined)
     .map((k) => `${JSON.stringify(k)}:${canonicalJsonStringify(obj[k])}`);
@@ -142,6 +147,15 @@ export async function verifyAttestationDocument(rawJson: string): Promise<{
   error?: string;
   payload?: AttestationPayload;
 }> {
+  if (new TextEncoder().encode(rawJson).byteLength > MAX_ATTESTATION_JSON_BYTES) {
+    return {
+      valid: false,
+      computedHash: null,
+      claimedHash: null,
+      error: "Attestation document exceeds maximum 256 KB limit.",
+    };
+  }
+
   try {
     const parsed = JSON.parse(rawJson) as {
       attestationHashSha256?: unknown;
@@ -149,6 +163,7 @@ export async function verifyAttestationDocument(rawJson: string): Promise<{
     };
     if (
       typeof parsed.attestationHashSha256 !== "string" ||
+      !/^[a-f0-9]{64}$/i.test(parsed.attestationHashSha256) ||
       !parsed.payload ||
       parsed.payload.schema !== "tradsfin-attestation-v1"
     ) {
@@ -156,13 +171,13 @@ export async function verifyAttestationDocument(rawJson: string): Promise<{
         valid: false,
         computedHash: null,
         claimedHash: null,
-        error: "Invalid TradsFin attestation JSON structure.",
+        error: "Invalid TradsFin attestation JSON structure or SHA-256 digest.",
       };
     }
 
     const canonical = canonicalJsonStringify(parsed.payload);
     const computedHash = await computeSha256Hex(canonical);
-    const claimedHash = parsed.attestationHashSha256;
+    const claimedHash = parsed.attestationHashSha256.toLowerCase();
 
     return {
       valid: computedHash === claimedHash,
@@ -208,8 +223,21 @@ export function portfolioToCsv(portfolio: PortfolioValuation): string {
 
   const escapeCsv = (v: string | number | null | undefined): string => {
     if (v === null || v === undefined) return "";
-    const str = String(v);
-    if (str.includes(",") || str.includes('"') || str.includes("\n")) {
+    let str = String(v);
+    // Neutralize CSV formula injection (CWE-1236) while keeping genuine numbers intact
+    if (
+      str.length > 0 &&
+      /^[=+\-@\t\r]/.test(str) &&
+      !/^-?\d+(\.\d+)?$/.test(str)
+    ) {
+      str = `'${str}`;
+    }
+    if (
+      str.includes(",") ||
+      str.includes('"') ||
+      str.includes("\n") ||
+      str.includes("\r")
+    ) {
       return `"${str.replace(/"/g, '""')}"`;
     }
     return str;
