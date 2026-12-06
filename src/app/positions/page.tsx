@@ -18,6 +18,7 @@ export default function PositionsPage() {
     tokenDirectory,
     holdings,
     snapshots,
+    priceFlashByMint,
     setSelectedPositionMint,
     analyzeManualBasket,
     loading,
@@ -288,7 +289,15 @@ export default function PositionsPage() {
                       </div>
                     </td>
                     <td className="py-3.5 pr-3 text-right font-mono tabular-nums">
-                      <p className="font-medium text-text">
+                      <p
+                        className={`inline-block rounded px-1 font-medium text-text ${
+                          priceFlashByMint[pos.mint] === "up"
+                            ? "price-tick-up text-forest-ink"
+                            : priceFlashByMint[pos.mint] === "down"
+                            ? "price-tick-down"
+                            : ""
+                        }`}
+                      >
                         {formatUsd(pos.priceUsd)}
                       </p>
                       {typeof pos.priceChange24hPct === "number" && (
