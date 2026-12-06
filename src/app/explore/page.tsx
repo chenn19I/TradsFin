@@ -6,7 +6,12 @@ import { ExternalLink, Plus, Search } from "lucide-react";
 import { getRwaMarketStatus } from "@/core/rwa-hours";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
 import { PoolPairAvatars, TokenAvatar } from "@/components/ui/TokenAvatar";
-import { formatPct, formatUsd, shortenAddress } from "@/lib/format";
+import {
+  formatCompactMultiple,
+  formatPct,
+  formatUsd,
+  shortenAddress,
+} from "@/lib/format";
 import type { MegafilterPoolEntry } from "@/lib/coingecko/megafilter";
 import type { TrendingPoolItem } from "@/lib/coingecko/client";
 
@@ -262,7 +267,7 @@ export default function ExplorePage() {
                 return (
                   <article
                     key={pool.address}
-                    className="card flex flex-col justify-between gap-3.5 p-5 transition hover:-translate-y-0.5"
+                    className="card card-interactive flex flex-col justify-between gap-3.5 p-5"
                   >
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex min-w-0 items-center gap-3">
@@ -309,7 +314,7 @@ export default function ExplorePage() {
                       <div>
                         <p className="text-muted">Vol / TVL</p>
                         <p className="mt-0.5 font-mono font-bold text-forest-ink">
-                          {pool.volToTvlRatio.toFixed(1)}×
+                          {formatCompactMultiple(pool.volToTvlRatio)}
                         </p>
                       </div>
                     </div>
@@ -323,7 +328,13 @@ export default function ExplorePage() {
                           : formatPct(pool.priceChange24hPct, 1)}
                       </span>
                       {pool.trapFlags[0] && (
-                        <span className="rounded-full bg-forest-tint px-2.5 py-0.5 font-semibold text-forest-ink">
+                        <span
+                          className="rounded-full px-2.5 py-0.5 font-semibold"
+                          style={{
+                            backgroundColor: "var(--grade-c-bg)",
+                            color: "var(--grade-c-ink)",
+                          }}
+                        >
                           {pool.trapFlags[0].replace(/_/g, " ")}
                         </span>
                       )}
@@ -366,7 +377,7 @@ export default function ExplorePage() {
               {(trendData?.pools ?? []).map((pool) => (
                 <article
                   key={pool.address}
-                  className="card flex flex-col justify-between gap-3.5 p-5 transition hover:-translate-y-0.5"
+                  className="card card-interactive flex flex-col justify-between gap-3.5 p-5"
                 >
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex min-w-0 items-center gap-3">
