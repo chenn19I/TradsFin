@@ -28,7 +28,7 @@ function getRpcUrl(): string {
 }
 
 interface ParsedAccountData {
-  programId: PublicKey;
+  programId: string;
   parsedInfo: {
     mint: string;
     tokenAmount?: {
@@ -82,12 +82,12 @@ export async function fetchSolanaWalletHoldings(
       ]);
       lamports = solBal;
       splAccounts = splRes.value.map((v) => ({
-        programId: TOKEN_PROGRAM_PUBKEY,
+        programId: TOKEN_PROGRAM_ID_STR,
         parsedInfo: (v.account.data as { parsed?: { info?: ParsedAccountData["parsedInfo"] } })
           .parsed?.info ?? { mint: "" },
       }));
       token2022Accounts = t22Res.value.map((v) => ({
-        programId: TOKEN_2022_PROGRAM_PUBKEY,
+        programId: TOKEN_2022_PROGRAM_ID_STR,
         parsedInfo: (v.account.data as { parsed?: { info?: ParsedAccountData["parsedInfo"] } })
           .parsed?.info ?? { mint: "" },
       }));
@@ -125,7 +125,7 @@ export async function fetchSolanaWalletHoldings(
     if (!raw || raw === "0") continue;
 
     const classified = classifyTokenAccount({
-      programId: acc.programId.toBase58(),
+      programId: acc.programId,
       mint: info.mint,
       rawAmount: raw,
       decimals: info.tokenAmount.decimals,

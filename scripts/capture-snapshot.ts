@@ -194,7 +194,14 @@ async function inspectToken2022Metadata(
         transferFeeBps: null,
       };
     }
-    const owner = info.value.owner.toBase58();
+    const rawOwner = info.value.owner as unknown;
+    const owner =
+      typeof rawOwner === "string"
+        ? rawOwner
+        : typeof (rawOwner as { toBase58?: () => string } | null)?.toBase58 ===
+          "function"
+        ? (rawOwner as { toBase58: () => string }).toBase58()
+        : "";
     const isToken2022 = owner === "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
     let hasTransferFeeExtension = false;
     let transferFeeBps: number | null = null;
