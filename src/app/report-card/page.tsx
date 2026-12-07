@@ -11,6 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
+import { CHART_TOOLTIP_STYLE } from "@/components/ui/ChartTooltip";
 import { GradeBadge } from "@/components/ui/GradeBadge";
 import { TokenAvatar } from "@/components/ui/TokenAvatar";
 import { formatUsd } from "@/lib/format";
@@ -104,12 +105,7 @@ export default function ReportCardPage() {
                     tick={{ fontSize: 10, fill: "var(--muted)" }}
                   />
                   <Tooltip
-                    contentStyle={{
-                      backgroundColor: "var(--raised)",
-                      borderColor: "var(--line)",
-                      borderRadius: "14px",
-                      fontSize: "12px",
-                    }}
+                    {...CHART_TOOLTIP_STYLE}
                     formatter={(val, name) => [
                       name === "tradeUsd" ? formatUsd(Number(val)) : `${val}%`,
                       String(name),

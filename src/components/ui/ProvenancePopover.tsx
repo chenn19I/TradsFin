@@ -19,6 +19,7 @@ export function ProvenancePopover({
   label = "How is this calculated?",
 }: ProvenancePopoverProps) {
   const [open, setOpen] = useState(false);
+  const [alignRight, setAlignRight] = useState(false);
   const panelId = useId();
   const containerRef = useRef<HTMLSpanElement | null>(null);
 
@@ -45,6 +46,18 @@ export function ProvenancePopover({
 
   if (!entry) return null;
 
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!open && containerRef.current && typeof window !== "undefined") {
+      const rect = containerRef.current.getBoundingClientRect();
+      const panelWidth = 336;
+      const overflowsRight = rect.left + panelWidth > window.innerWidth - 16;
+      const canAlignRight = rect.right - panelWidth >= 16;
+      setAlignRight(overflowsRight && canAlignRight);
+    }
+    setOpen((v) => !v);
+  };
+
   return (
     <span ref={containerRef} className="relative inline-flex items-center">
       <button
@@ -52,10 +65,7 @@ export function ProvenancePopover({
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={`${label}: ${entry.metric}`}
-        onClick={(e) => {
-          e.stopPropagation();
-          setOpen((v) => !v);
-        }}
+        onClick={handleToggle}
         className="inline-flex size-5 cursor-pointer items-center justify-center rounded-full text-muted transition hover:bg-fill hover:text-text focus-visible:outline-2 focus-visible:outline-forest"
         title={label}
       >
@@ -68,7 +78,9 @@ export function ProvenancePopover({
           role="dialog"
           aria-label={`Provenance for ${entry.metric}`}
           onClick={(e) => e.stopPropagation()}
-          className="absolute left-0 top-7 z-50 w-72 rounded-[20px] border border-line bg-raised p-3.5 text-left text-[12px] text-text shadow-xl sm:w-80"
+          className={`absolute top-7 z-50 w-72 rounded-[20px] border border-line bg-raised p-3.5 text-left text-[12px] text-text shadow-xl sm:w-80 ${
+            alignRight ? "right-0" : "left-0"
+          }`}
         >
           <div className="flex items-start justify-between gap-2">
             <span className="font-bold text-text">{entry.metric}</span>

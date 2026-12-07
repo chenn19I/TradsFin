@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   AlertCircle,
+  Clock,
   Loader2,
   LogOut,
   Monitor,
@@ -15,13 +16,16 @@ import {
   Search,
   Sun,
   Wallet,
+  X,
 } from "lucide-react";
+import { isValidSolanaAddress } from "@/core/solana-parser";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
 import { PositionDrilldownModal } from "@/components/positions/PositionDrilldownModal";
 import { CoinGeckoAttribution } from "@/components/ui/CoinGeckoAttribution";
 import { JellyIcon } from "@/components/ui/JellyIcon";
 import { TokenAvatar } from "@/components/ui/TokenAvatar";
+import { WalletConnectModal } from "@/components/wallet/WalletConnectModal";
 import { shortenAddress } from "@/lib/format";
 import { useSolanaWallet } from "@/lib/solana/wallet-provider";
 
@@ -50,6 +54,7 @@ const PRESET_STACK_MINTS: Record<string, Array<{ mint: string; sym: string }>> =
 };
 
 const QUICK_MAINNET_WALLET = "vines1vzrYbzLMRdu58ou5XTby4qAqVRLmqo36NKPTg";
+const RECENT_WALLETS_KEY = "tradsfin-recent-wallets";
 
 const NAV_ITEMS = [
   { href: "/", label: "Overview", icon: "/icons/3d/overview.png" },
@@ -73,6 +78,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const {
     loading,
     error,
+    clearError,
     sourceLabel,
     activePresetId,
     isManualBasket,
@@ -90,6 +96,88 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [walletInput, setWalletInput] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [recentWallets, setRecentWallets] = useState<string[]>([]);
+
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const moreRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(RECENT_WALLETS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (Array.isArray(parsed)) {
+          setRecentWallets(
+            parsed
+              .filter(
+                (item): item is string =>
+                  typeof item === "string" && isValidSolanaAddress(item)
+              )
+              .slice(0, 4)
+          );
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  // Record valid scanned wallets into recent history
+  useEffect(() => {
+    if (!sourceLabel || !isValidSolanaAddress(sourceLabel)) return;
+    setRecentWallets((prev) => {
+      const next = [
+        sourceLabel,
+        ...prev.filter((w) => w !== sourceLabel),
+      ].slice(0, 4);
+      try {
+        localStorage.setItem(RECENT_WALLETS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, [sourceLabel]);
+
+  // Press `/` anywhere outside inputs to focus wallet search
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      e.preventDefault();
+      searchInputRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // Close mobile More drawer on Escape or outside click
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMoreOpen(false);
+    };
+    const onMouseDown = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onMouseDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onMouseDown);
+    };
+  }, [moreOpen]);
 
   const logoByMint = useMemo(() => {
     const map = new Map<string, string | null>();
@@ -116,21 +204,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     await analyzeLiveWallet(addr, true);
   };
 
-  const handleConnectClick = async () => {
-    if (wallet.connected && wallet.publicKey) {
-      setWalletInput(wallet.publicKey);
-      await analyzeLiveWallet(wallet.publicKey, true);
-      return;
-    }
-    const pubkey = await wallet.connectReadOnly();
-    if (pubkey) {
-      setWalletInput(pubkey);
-      await analyzeLiveWallet(pubkey, true);
-    }
-  };
-
   const ThemeBadgeIcon =
     preference === "dark" ? Moon : preference === "light" ? Sun : Monitor;
+
+  const recentAlternatives = recentWallets.filter(
+    (w) => w !== QUICK_MAINNET_WALLET
+  );
 
   return (
     <div className="flex min-h-screen bg-bg text-text">
@@ -217,21 +296,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             <button
               type="button"
-              onClick={handleConnectClick}
+              onClick={wallet.openWalletModal}
               disabled={wallet.connecting}
               title={
                 wallet.connected && wallet.publicKey
-                  ? `Connected: ${shortenAddress(wallet.publicKey)}`
+                  ? `${wallet.walletName ?? "Wallet"}: ${shortenAddress(wallet.publicKey)}`
                   : "Connect Solana wallet"
               }
               aria-label="Connect Solana wallet"
-              className={`grid size-10 cursor-pointer place-items-center rounded-full transition ${
+              className={`relative grid size-10 cursor-pointer place-items-center rounded-full transition ${
                 wallet.connected
                   ? "jelly-emerald"
                   : "jelly-orb text-muted hover:text-text"
               }`}
             >
               <Wallet className="size-[18px]" aria-hidden="true" />
+              {wallet.connected && (
+                <span className="live-pulse absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-surface bg-emerald-400" />
+              )}
             </button>
 
             {wallet.connected && (
@@ -327,9 +409,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onSubmit={handleWalletSubmit}
               className="relative flex-1 md:flex-none"
             >
-              <label className="material flex h-11 w-full items-center gap-2 rounded-full px-4 text-muted focus-within:ring-2 focus-within:ring-forest/40 md:w-[250px] lg:w-[280px]">
+              <label className="material flex h-11 w-full items-center gap-2 rounded-full px-4 text-muted focus-within:ring-2 focus-within:ring-forest/40 md:w-[250px] lg:w-[285px]">
                 <Search className="size-4 shrink-0" aria-hidden="true" />
                 <input
+                  ref={searchInputRef}
                   type="text"
                   value={walletInput}
                   onFocus={() => setSearchFocused(true)}
@@ -339,16 +422,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   aria-label="Solana wallet address"
                   className="w-full bg-transparent text-[14px] text-text outline-none placeholder:text-muted"
                 />
-                {loading && (
+                {loading ? (
                   <Loader2
                     className="size-4 shrink-0 animate-spin text-forest-glow"
                     aria-hidden="true"
                   />
+                ) : walletInput.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setWalletInput("")}
+                    aria-label="Clear wallet input"
+                    className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-fill hover:text-text"
+                  >
+                    <X className="size-3.5" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <kbd
+                    aria-hidden="true"
+                    className="hidden shrink-0 rounded-md border border-line bg-fill px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted md:inline-block"
+                  >
+                    /
+                  </kbd>
                 )}
               </label>
 
               {searchFocused && !walletInput.trim() && (
-                <div className="material absolute right-0 top-13 z-30 w-full min-w-[270px] rounded-[20px] p-2 shadow-xl">
+                <div className="material absolute right-0 top-13 z-30 w-full min-w-[270px] space-y-1 rounded-[20px] p-2 shadow-xl">
                   <button
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
@@ -367,19 +466,52 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       Solana RPC
                     </span>
                   </button>
+
+                  {recentAlternatives.length > 0 && (
+                    <div className="border-t border-line-soft pt-1">
+                      <p className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                        Recent
+                      </p>
+                      {recentAlternatives.map((addr) => (
+                        <button
+                          key={addr}
+                          type="button"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => handleQuickWalletScan(addr)}
+                          className="flex w-full cursor-pointer items-center justify-between rounded-[12px] px-3 py-1.5 text-left text-[12px] transition hover:bg-fill"
+                        >
+                          <span className="inline-flex items-center gap-2 font-mono text-text">
+                            <Clock className="size-3 text-muted" aria-hidden="true" />
+                            {shortenAddress(addr, 6)}
+                          </span>
+                          <span className="text-[10px] text-muted">Scan</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </form>
 
             <button
               type="button"
-              onClick={handleConnectClick}
+              onClick={wallet.openWalletModal}
               disabled={wallet.connecting}
+              title={
+                wallet.connected && wallet.publicKey
+                  ? `${wallet.walletName ?? "Wallet"}: ${wallet.publicKey}`
+                  : "Connect Solana wallet"
+              }
               className="btn-ink h-11 shrink-0 px-5 text-[14px]"
             >
-              {wallet.connected && wallet.publicKey
-                ? shortenAddress(wallet.publicKey)
-                : "Connect"}
+              {wallet.connected && wallet.publicKey ? (
+                <span className="inline-flex items-center gap-2">
+                  <span className="live-pulse size-2 rounded-full bg-emerald-400" />
+                  <span>{shortenAddress(wallet.publicKey)}</span>
+                </span>
+              ) : (
+                "Connect"
+              )}
             </button>
           </div>
         </header>
@@ -387,14 +519,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {(error || wallet.error) && (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2.5 rounded-[18px] px-4 py-3 text-[13px]"
+            className="mb-4 flex items-center justify-between gap-3 rounded-[18px] px-4 py-3 text-[13px]"
             style={{
               color: "var(--grade-d-ink)",
               backgroundColor: "var(--grade-d-bg)",
             }}
           >
-            <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
-            <span>{error || wallet.error}</span>
+            <div className="flex items-center gap-2.5">
+              <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+              <span>{error || wallet.error}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                clearError();
+                wallet.clearError();
+              }}
+              aria-label="Dismiss error"
+              className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full transition hover:bg-black/10"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
           </div>
         )}
 
@@ -467,6 +612,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setMoreOpen((v) => !v)}
+          aria-expanded={moreOpen}
           className="relative flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold text-muted"
         >
           <JellyIcon src="/icons/3d/explore.png" size={22} active={moreOpen} />
@@ -475,7 +621,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       {moreOpen && (
-        <div className="material fixed bottom-24 right-4 z-40 flex w-44 flex-col gap-1 rounded-[22px] p-2 md:hidden">
+        <div
+          ref={moreRef}
+          className="material fixed bottom-24 right-4 z-40 flex w-48 flex-col gap-1 rounded-[22px] p-2 md:hidden"
+        >
           <Link
             href="/explore"
             onClick={() => setMoreOpen(false)}
@@ -503,6 +652,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => {
+              setMoreOpen(false);
+              wallet.openWalletModal();
+            }}
+            className="flex items-center gap-2.5 rounded-[14px] px-3 py-2 text-left text-[13px] font-medium hover:bg-fill"
+          >
+            <Wallet className="size-4 text-forest-ink" aria-hidden="true" />
+            <span>
+              {wallet.connected && wallet.publicKey
+                ? shortenAddress(wallet.publicKey)
+                : "Wallet"}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
               cycleTheme();
               setMoreOpen(false);
             }}
@@ -515,6 +679,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       <PositionDrilldownModal />
+      <WalletConnectModal />
     </div>
   );
 }

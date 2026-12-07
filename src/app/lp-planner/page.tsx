@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import { LP_RANGE_PRESETS, analyzeLpOpportunities } from "@/core/lp-planner";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
+import { CHART_TOOLTIP_STYLE } from "@/components/ui/ChartTooltip";
 import { PoolPairAvatars, TokenAvatar } from "@/components/ui/TokenAvatar";
 import { formatPct, formatUsd } from "@/lib/format";
 
@@ -22,6 +23,15 @@ export default function LpPlannerPage() {
   const { portfolio, assumptions, tokenDirectory, snapshots } = useTradsFin();
   const [selectedMint, setSelectedMint] = useState<string>("");
   const [rangeId, setRangeId] = useState<"full" | "50" | "25" | "10">("25");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const m = new URLSearchParams(window.location.search).get("mint");
+      if (m) {
+        setSelectedMint(m);
+      }
+    }
+  }, []);
 
   const logoByMint = useMemo(() => {
     const map = new Map<string, string | null>();
@@ -209,12 +219,7 @@ export default function LpPlannerPage() {
                   tickLine={false}
                 />
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: "var(--raised)",
-                    borderColor: "var(--line)",
-                    borderRadius: "14px",
-                    fontSize: "12px",
-                  }}
+                  {...CHART_TOOLTIP_STYLE}
                   formatter={(v) => formatUsd(Number(v))}
                 />
                 {activeRange.widthPct !== null &&
@@ -284,12 +289,7 @@ export default function LpPlannerPage() {
                   tickLine={false}
                 />
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: "var(--raised)",
-                    borderColor: "var(--line)",
-                    borderRadius: "14px",
-                    fontSize: "12px",
-                  }}
+                  {...CHART_TOOLTIP_STYLE}
                   formatter={(v) => formatUsd(Number(v))}
                 />
                 <Bar

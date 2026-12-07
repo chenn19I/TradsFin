@@ -11,19 +11,28 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ArrowRight, RefreshCw } from "lucide-react";
+import { ArrowRight, CheckCircle2, RefreshCw } from "lucide-react";
+import { isValidSolanaAddress } from "@/core/solana-parser";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
+import { CHART_TOOLTIP_STYLE } from "@/components/ui/ChartTooltip";
 import { GradeBadge } from "@/components/ui/GradeBadge";
 import { HeroCarousel3D } from "@/components/ui/HeroCarousel3D";
 import { JellyIcon } from "@/components/ui/JellyIcon";
 import { MiniSparkline } from "@/components/ui/MiniSparkline";
 import { ProvenancePopover } from "@/components/ui/ProvenancePopover";
 import { TokenAvatar } from "@/components/ui/TokenAvatar";
-import { formatPct, formatTimestampUtc, formatUsd } from "@/lib/format";
+import {
+  formatPct,
+  formatTimestampUtc,
+  formatUsd,
+  shortenAddress,
+} from "@/lib/format";
 
 export default function OverviewPage() {
   const {
     portfolio,
+    mode,
+    sourceLabel,
     setSelectedPositionMint,
     priceFlashByMint,
     syncPricesNow,
@@ -66,7 +75,32 @@ export default function OverviewPage() {
   const gradeCDSum = portfolio.valuedPositions
     .filter((p) => p.confidence.grade === "C" || p.confidence.grade === "D")
     .reduce((s, p) => s + (p.markValueUsd ?? 0), 0);
+  const gatedSum = portfolio.unvaluedPositions.reduce(
+    (s, p) => s + (p.markValueUsd ?? 0),
+    0
+  );
   const gatedCount = portfolio.unvaluedPositions.length;
+  const totalHoldingsCount = portfolio.valuedPositions.length + gatedCount;
+
+  const realizabilityPct =
+    portfolio.totalMarkValueUsd > 0
+      ? Math.min(
+          100,
+          Math.max(
+            0,
+            (portfolio.totalExitValueLowUsd / portfolio.totalMarkValueUsd) * 100
+          )
+        )
+      : 0;
+
+  const totalMixMark = gradeASum + gradeBSum + gradeCDSum + gatedSum;
+  const sharePct = (val: number) =>
+    totalMixMark > 0 ? (val / totalMixMark) * 100 : 0;
+
+  const displaySource = isValidSolanaAddress(sourceLabel)
+    ? shortenAddress(sourceLabel, 5)
+    : sourceLabel;
+
   const rwaPositions = portfolio.valuedPositions.filter(
     (p) => p.rwaStatus.isRwa
   );
@@ -92,11 +126,30 @@ export default function OverviewPage() {
           }}
         />
 
-        <div>
+        <div className="flex flex-col items-center">
           <h1 className="title-chunky text-[48px] sm:text-[56px]">TradsFin</h1>
           <p className="mt-1.5 text-[14px] text-muted">
             Real exit value, not spot illusions.
           </p>
+          <div className="jelly-surface mt-3 inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-fill px-3.5 py-1 text-[11px]">
+            <span
+              className={`size-2 rounded-full ${
+                mode === "live"
+                  ? "live-pulse bg-forest-glow"
+                  : "bg-muted"
+              }`}
+              aria-hidden="true"
+            />
+            <span className="font-semibold text-text">
+              {mode === "live" ? "Live RPC / CoinGecko" : "Snapshot"}
+            </span>
+            <span className="text-faint">·</span>
+            <span className="font-medium text-muted">{displaySource}</span>
+            <span className="text-faint">·</span>
+            <span className="font-mono text-forest-ink">
+              {portfolio.valuedPositions.length}/{totalHoldingsCount} valued
+            </span>
+          </div>
         </div>
 
         <HeroCarousel3D
@@ -218,8 +271,7 @@ export default function OverviewPage() {
               <span>Data gate</span>
             </div>
             <p className="mt-1.5 font-mono text-[24px] font-bold tabular-nums">
-              {portfolio.valuedPositions.length} /{" "}
-              {portfolio.valuedPositions.length + gatedCount}
+              {portfolio.valuedPositions.length} / {totalHoldingsCount}
             </p>
             <p className="text-[11px] text-muted">{gatedCount} gated</p>
           </div>
@@ -239,6 +291,86 @@ export default function OverviewPage() {
               De-Risk
               <ArrowRight className="size-3.5" />
             </Link>
+          </div>
+        </div>
+
+        {/* Liquidity Composition & Realizability Bar */}
+        <div className="jelly-surface rounded-[20px] bg-fill p-3.5">
+          <div className="flex items-center justify-between gap-2 text-[12px]">
+            <span className="font-semibold text-text">Liquidity mix</span>
+            <span className="rounded-full bg-forest-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold text-forest-ink tabular-nums">
+              {realizabilityPct.toFixed(1)}% realizable
+            </span>
+          </div>
+          <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full bg-surface">
+            {sharePct(gradeASum) > 0 && (
+              <div
+                title={`Grade A: ${sharePct(gradeASum).toFixed(1)}%`}
+                style={{
+                  width: `${sharePct(gradeASum)}%`,
+                  backgroundColor: "var(--chart-exit)",
+                }}
+              />
+            )}
+            {sharePct(gradeBSum) > 0 && (
+              <div
+                title={`Grade B: ${sharePct(gradeBSum).toFixed(1)}%`}
+                style={{
+                  width: `${sharePct(gradeBSum)}%`,
+                  backgroundColor: "var(--grade-b-ink)",
+                }}
+              />
+            )}
+            {sharePct(gradeCDSum) > 0 && (
+              <div
+                title={`Grade C/D: ${sharePct(gradeCDSum).toFixed(1)}%`}
+                style={{
+                  width: `${sharePct(gradeCDSum)}%`,
+                  backgroundColor: "var(--grade-c-ink)",
+                }}
+              />
+            )}
+            {sharePct(gatedSum) > 0 && (
+              <div
+                title={`Gated: ${sharePct(gatedSum).toFixed(1)}%`}
+                style={{
+                  width: `${sharePct(gatedSum)}%`,
+                  backgroundColor: "var(--faint)",
+                }}
+              />
+            )}
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted">
+            <span className="inline-flex items-center gap-1">
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: "var(--chart-exit)" }}
+              />
+              A {sharePct(gradeASum).toFixed(0)}%
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: "var(--grade-b-ink)" }}
+              />
+              B {sharePct(gradeBSum).toFixed(0)}%
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: "var(--grade-c-ink)" }}
+              />
+              C/D {sharePct(gradeCDSum).toFixed(0)}%
+            </span>
+            {gatedCount > 0 && (
+              <span className="inline-flex items-center gap-1">
+                <span
+                  className="size-2 rounded-full"
+                  style={{ backgroundColor: "var(--faint)" }}
+                />
+                Gated {sharePct(gatedSum).toFixed(0)}%
+              </span>
+            )}
           </div>
         </div>
 
@@ -288,12 +420,7 @@ export default function OverviewPage() {
                 />
                 <YAxis hide />
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: "var(--raised)",
-                    borderColor: "var(--line)",
-                    borderRadius: "14px",
-                    fontSize: "12px",
-                  }}
+                  {...CHART_TOOLTIP_STYLE}
                   formatter={(v) => formatUsd(Number(v))}
                 />
                 <Bar
@@ -342,79 +469,120 @@ export default function OverviewPage() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          {displayedRows.map((pos) => {
-            const flash = priceFlashByMint[pos.mint];
-            return (
-              <button
-                key={pos.mint}
-                type="button"
-                onClick={() => setSelectedPositionMint(pos.mint)}
-                className={`jelly-surface jelly-surface-interactive flex w-full cursor-pointer items-center justify-between gap-3 rounded-[20px] bg-fill px-4 py-3 text-left ${
-                  flash === "up"
-                    ? "price-tick-up"
-                    : flash === "down"
-                    ? "price-tick-down"
-                    : ""
-                }`}
-              >
-              <div className="flex min-w-0 items-center gap-3">
-                <TokenAvatar
-                  src={pos.logoUrl}
-                  symbol={pos.symbol}
-                  size={36}
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-text">{pos.symbol}</span>
-                    <GradeBadge
-                      grade={pos.confidence.grade}
-                      score={pos.confidence.numericScore}
-                      compact
-                    />
-                  </div>
-                  <p className="truncate font-mono text-[11px] text-muted">
-                    {pos.status === "UNVALUED"
-                      ? pos.reasonCode
-                      : `${formatUsd(pos.priceUsd)}${
-                          typeof pos.priceChange24hPct === "number"
-                            ? ` (${pos.priceChange24hPct >= 0 ? "+" : ""}${pos.priceChange24hPct.toFixed(1)}%)`
-                            : ""
-                        }`}
-                  </p>
-                </div>
-              </div>
+          {listTab === "flagged" && displayedRows.length === 0 ? (
+            <div className="jelly-surface flex flex-col items-center justify-center gap-2 rounded-[20px] bg-fill px-5 py-10 text-center">
+              <CheckCircle2
+                className="size-7 text-forest-ink"
+                aria-hidden="true"
+              />
+              <p className="text-[14px] font-semibold text-text">
+                No gated or flagged positions
+              </p>
+              <p className="max-w-xs text-[12px] text-muted">
+                All active holdings passed TradsFin liquidity depth and token
+                integrity checks.
+              </p>
+            </div>
+          ) : (
+            displayedRows.map((pos) => {
+              const flash = priceFlashByMint[pos.mint];
+              const haircutRatio =
+                pos.status === "VALUED" && pos.haircutPct !== null
+                  ? Math.min(100, Math.max(2, pos.haircutPct))
+                  : 0;
+              return (
+                <button
+                  key={pos.mint}
+                  type="button"
+                  onClick={() => setSelectedPositionMint(pos.mint)}
+                  className={`jelly-surface jelly-surface-interactive flex w-full cursor-pointer flex-col gap-2 rounded-[20px] bg-fill px-4 py-3 text-left ${
+                    flash === "up"
+                      ? "price-tick-up"
+                      : flash === "down"
+                      ? "price-tick-down"
+                      : ""
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <TokenAvatar
+                        src={pos.logoUrl}
+                        symbol={pos.symbol}
+                        size={36}
+                      />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-text">
+                            {pos.symbol}
+                          </span>
+                          <GradeBadge
+                            grade={pos.confidence.grade}
+                            score={pos.confidence.numericScore}
+                            compact
+                          />
+                        </div>
+                        <p className="truncate font-mono text-[11px] text-muted">
+                          {pos.status === "UNVALUED"
+                            ? pos.reasonCode
+                            : `${formatUsd(pos.priceUsd)}${
+                                typeof pos.priceChange24hPct === "number"
+                                  ? ` (${pos.priceChange24hPct >= 0 ? "+" : ""}${pos.priceChange24hPct.toFixed(1)}%)`
+                                  : ""
+                              }`}
+                        </p>
+                      </div>
+                    </div>
 
-              <div className="flex shrink-0 items-center gap-3">
-                {pos.ohlcv.length >= 2 && (
-                  <div className="hidden sm:block">
-                    <MiniSparkline candles={pos.ohlcv} width={54} height={22} />
+                    <div className="flex shrink-0 items-center gap-3">
+                      {pos.ohlcv.length >= 2 && (
+                        <div className="hidden sm:block">
+                          <MiniSparkline
+                            candles={pos.ohlcv}
+                            width={54}
+                            height={22}
+                          />
+                        </div>
+                      )}
+                      <div className="text-right font-mono">
+                        {pos.status === "UNVALUED" ? (
+                          <>
+                            <p className="text-[13px] font-bold text-muted">
+                              Insufficient data
+                            </p>
+                            <p className="text-[11px] text-faint tabular-nums">
+                              Spot{" "}
+                              {formatUsd(pos.markValueUsd, { compact: true })}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="text-[14px] font-bold text-text tabular-nums">
+                              {formatUsd(pos.exitValueLowUsd, {
+                                compact: true,
+                              })}
+                            </p>
+                            <p className="text-[11px] text-muted tabular-nums">
+                              −{formatPct(pos.haircutPct, 1)} ·{" "}
+                              {pos.daysToExitLabel}
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                )}
-                <div className="text-right font-mono">
-                  {pos.status === "UNVALUED" ? (
-                    <>
-                      <p className="text-[13px] font-bold text-muted">
-                        Insufficient data
-                      </p>
-                      <p className="text-[11px] text-faint tabular-nums">
-                        Spot {formatUsd(pos.markValueUsd, { compact: true })}
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-[14px] font-bold text-text tabular-nums">
-                        {formatUsd(pos.exitValueLowUsd, { compact: true })}
-                      </p>
-                      <p className="text-[11px] text-muted tabular-nums">
-                        −{formatPct(pos.haircutPct, 1)} · {pos.daysToExitLabel}
-                      </p>
-                    </>
+
+                  {pos.status === "VALUED" && (
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-surface/80">
+                      <div
+                        className="h-full rounded-full bg-forest-glow/65"
+                        style={{ width: `${haircutRatio}%` }}
+                      />
+                    </div>
                   )}
-                </div>
-              </div>
-            </button>
-            );
-          })}
+                </button>
+              );
+            })
+          )}
         </div>
 
         <Link

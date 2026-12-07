@@ -2,10 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import {
+  AlertCircle,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   FileJson,
   FileSpreadsheet,
+  Wallet,
   XCircle,
 } from "lucide-react";
 import {
@@ -15,7 +19,7 @@ import {
 } from "@/core/attestation";
 import { TruthCardCanvas } from "@/components/attest/TruthCardCanvas";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
-import { formatUsd } from "@/lib/format";
+import { formatUsd, shortenAddress } from "@/lib/format";
 import { useSolanaWallet } from "@/lib/solana/wallet-provider";
 
 function triggerDownload(filename: string, content: string, mime: string) {
@@ -37,6 +41,7 @@ export default function AttestPage() {
     memoText: string;
     jsonDocument: string;
   } | null>(null);
+  const [copiedField, setCopiedField] = useState<"hash" | "memo" | null>(null);
   const [txStatus, setTxStatus] = useState<{
     submitting: boolean;
     signature: string | null;
@@ -77,6 +82,16 @@ export default function AttestPage() {
     };
   }, [portfolio]);
 
+  const handleCopyText = async (field: "hash" | "memo", value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 1800);
+    } catch {
+      // clipboard unavailable
+    }
+  };
+
   const handleAttestOnChain = async () => {
     if (!bundleState) return;
     setTxStatus({
@@ -86,13 +101,26 @@ export default function AttestPage() {
       error: null,
     });
     try {
-      if (!wallet.connected) {
-        const pubkey = await wallet.connectReadOnly();
-        if (!pubkey) {
-          throw new Error("Solana wallet signature required.");
+      let signerPubkey = wallet.publicKey;
+      if (!wallet.connected || !signerPubkey) {
+        const hasAnyInstalled = wallet.availableWallets.some(
+          (w) => w.installed
+        );
+        if (!hasAnyInstalled) {
+          wallet.openWalletModal();
+          throw new Error(
+            "No Solana browser wallet detected. Install a wallet or connect via the wallet modal."
+          );
+        }
+        signerPubkey = await wallet.connectReadOnly();
+        if (!signerPubkey) {
+          throw new Error("Solana wallet connection is required to sign.");
         }
       }
-      const res = await wallet.sendMemoAttestation(bundleState.memoText);
+      const res = await wallet.sendMemoAttestation(
+        bundleState.memoText,
+        signerPubkey
+      );
       setTxStatus({
         submitting: false,
         signature: res.signature,
@@ -189,7 +217,7 @@ export default function AttestPage() {
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="card flex flex-col justify-between gap-4 p-5">
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h2 className="text-[18px] font-bold">Solana memo proof</h2>
               <a
                 href={blinkPath}
@@ -202,15 +230,85 @@ export default function AttestPage() {
               </a>
             </div>
 
-            <div className="jelly-surface space-y-2 rounded-[18px] bg-fill p-3.5 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] bg-fill px-3.5 py-2 text-[12px]">
+              <span className="inline-flex items-center gap-2 font-medium text-text">
+                <Wallet
+                  className="size-3.5 text-forest-ink"
+                  aria-hidden="true"
+                />
+                {wallet.connected && wallet.publicKey ? (
+                  <>
+                    <span>{wallet.walletName || "Wallet"}</span>
+                    <span className="font-mono text-forest-ink">
+                      {shortenAddress(wallet.publicKey, 5)}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-muted">No wallet connected</span>
+                )}
+              </span>
+              <button
+                type="button"
+                onClick={wallet.openWalletModal}
+                className="cursor-pointer rounded-full bg-surface px-3 py-1 text-[11px] font-semibold text-text transition hover:bg-line"
+              >
+                {wallet.connected ? "Switch wallet" : "Choose wallet"}
+              </button>
+            </div>
+
+            <div className="jelly-surface space-y-2.5 rounded-[18px] bg-fill p-3.5 text-[11px]">
               <div>
-                <p className="font-sans font-semibold text-muted">SHA-256</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-sans font-semibold text-muted">SHA-256</p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void handleCopyText("hash", bundleState.hashHex)
+                    }
+                    aria-label="Copy SHA-256 hash"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-surface px-2 py-0.5 font-sans text-[10px] font-semibold text-muted transition hover:text-text"
+                  >
+                    {copiedField === "hash" ? (
+                      <>
+                        <Check className="size-3 text-forest-ink" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-3" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
                 <p className="mt-0.5 break-all font-mono text-forest-ink">
                   {bundleState.hashHex}
                 </p>
               </div>
               <div>
-                <p className="font-sans font-semibold text-muted">Memo</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-sans font-semibold text-muted">Memo</p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void handleCopyText("memo", bundleState.memoText)
+                    }
+                    aria-label="Copy Solana Memo payload"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-surface px-2 py-0.5 font-sans text-[10px] font-semibold text-muted transition hover:text-text"
+                  >
+                    {copiedField === "memo" ? (
+                      <>
+                        <Check className="size-3 text-forest-ink" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="size-3" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
                 <p className="mt-0.5 break-all font-mono text-text">
                   {bundleState.memoText}
                 </p>
@@ -245,7 +343,20 @@ export default function AttestPage() {
             )}
 
             {txStatus.error && (
-              <p className="text-[12px] text-muted">{txStatus.error}</p>
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-[16px] px-3.5 py-2.5 text-[12px]"
+                style={{
+                  backgroundColor: "var(--grade-d-bg)",
+                  color: "var(--grade-d-ink)",
+                }}
+              >
+                <AlertCircle
+                  className="mt-0.5 size-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{txStatus.error}</span>
+              </div>
             )}
           </div>
         </section>

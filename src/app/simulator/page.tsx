@@ -21,6 +21,7 @@ import {
   runWhaleRaceSimulation,
 } from "@/core/stress";
 import { useTradsFin } from "@/components/providers/TradsFinProvider";
+import { CHART_TOOLTIP_STYLE } from "@/components/ui/ChartTooltip";
 import { TokenAvatar } from "@/components/ui/TokenAvatar";
 import { formatPct, formatTimestampUtc, formatUsd } from "@/lib/format";
 
@@ -66,9 +67,14 @@ export default function SimulatorPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const t = new URLSearchParams(window.location.search).get("tab");
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get("tab");
       if (t === "crash" || t === "whale" || t === "hedge" || t === "rebalance") {
         setActiveTab(t);
+      }
+      const m = params.get("mint");
+      if (m) {
+        setSelectedMint(m);
       }
     }
   }, []);
@@ -410,12 +416,7 @@ export default function SimulatorPage() {
                       tickLine={false}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "var(--raised)",
-                        borderColor: "var(--line)",
-                        borderRadius: "14px",
-                        fontSize: "12px",
-                      }}
+                      {...CHART_TOOLTIP_STYLE}
                       formatter={(v) => formatUsd(Number(v))}
                     />
                     <Bar

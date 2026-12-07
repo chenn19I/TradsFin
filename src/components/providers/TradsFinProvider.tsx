@@ -82,6 +82,7 @@ interface TradsFinContextValue {
   loading: boolean;
   syncingPrices: boolean;
   error: string | null;
+  clearError: () => void;
   mode: DataMode;
   liveAvailable: boolean;
   sourceLabel: string;
@@ -578,6 +579,10 @@ export function TradsFinProvider({ children }: { children: React.ReactNode }) {
     setAssumptions(DEFAULT_ASSUMPTIONS);
   }, []);
 
+  const clearError = useCallback(() => {
+    setError(null);
+  }, []);
+
   // Zero-API client-side reactive recalculation via pure src/core engine
   const portfolio = useMemo<PortfolioValuation | null>(() => {
     if (holdings.length === 0 && Object.keys(snapshots).length === 0) {
@@ -639,6 +644,7 @@ export function TradsFinProvider({ children }: { children: React.ReactNode }) {
         loading,
         syncingPrices,
         error,
+        clearError,
         mode,
         liveAvailable,
         sourceLabel,
